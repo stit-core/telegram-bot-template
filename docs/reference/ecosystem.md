@@ -15,7 +15,7 @@
 
 | Шаблон → форк | Роль |
 |---|---|
-| `business-strategy-template` → `<org>/strategy` | design-time source of truth: бизнес, AJTBD, SWOT, карта гипотез, продукты (в т.ч. слой `telegram-bot-flow` — дизайн диалогов бота), ИТ-периметр |
+| `business-strategy-template` → `<org>/strategy` | design-time source of truth: бизнес, AJTBD, SWOT, карта гипотез, карта процесса-опыта, продукты (в т.ч. слой `telegram-bot-flow` — дизайн диалогов бота), ИТ-периметр |
 | `project-infra-template-compose` → `<org>/infra` | runtime проекта (docker-compose на VPS) и хаб: программы сквозных задач, выкатка тегов (`make bump`) |
 | `go-backend-template` → `<org>/backend` | Go-сервис — обычно продуктовый бэкенд бота |
 | `spa-frontend-template` → `<org>/frontend` | React SPA (кабинет, всё за логином) |
