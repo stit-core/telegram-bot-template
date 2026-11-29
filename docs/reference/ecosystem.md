@@ -15,7 +15,7 @@
 
 | Шаблон → форк | Роль |
 |---|---|
-| `business-strategy-template` → `<org>/strategy` | design-time source of truth: бизнес, AJTBD, SWOT, карта гипотез, карта процесса-опыта, продукты (в т.ч. слой `telegram-bot-flow` — дизайн диалогов бота), ИТ-периметр |
+| `business-strategy-template` → `<org>/strategy` | design-time source of truth: бизнес, AJTBD, SWOT, карта гипотез, карта процесса-опыта, продукты (vision/surface, interface — карта реализации историй, screens, fsd, слой страницы сайта, дизайн, telegram-bot-flow — дизайн диалогов бота, mobile, services + domains), ИТ-периметр |
 | `project-infra-template-compose` → `<org>/infra` | runtime проекта (docker-compose на VPS) и хаб: программы сквозных задач, выкатка тегов (`make bump`) |
 | `go-backend-template` → `<org>/backend` | Go-сервис — обычно продуктовый бэкенд бота |
 | `spa-frontend-template` → `<org>/frontend` | React SPA (кабинет, всё за логином) |
@@ -76,7 +76,7 @@
 | стратегия отдаёт | этот репо читает чем | разворачивает во |
 |---|---|---|
 | `telegram-bot-flow/<surface>/` (фичи `dialog/window/use-case` + сквозные `command/notification`, `stable`) | `/dialog-deep-dive` (транслятор) → карта `docs/stack/dialogs.md` | `StatesGroup`, окна, виджеты, use-case'ы-оркестраторы, getter'ы, обработчики |
-| `interface/<surface>/` (зеркало UX) | контекст синтеза | соответствие виджетов атомам |
+| `interface/<surface>/` (зеркало UX) | контекст синтеза | соответствие виджетов типам блоков интерфейса (`ui-blocks[].type`) |
 | `services/<svc>/domains/<ctx>/` (use-case'ы, события) | рефы `use-case:<ctx>.<Operation>`/`event:` (в `Dependencies` bot UC / `notification`) | порт фичи → pkg-клиент, NATS-subject |
 
 Маппинг полей артефакта в файлы фичи — [dialog-mapping.md](dialog-mapping.md). Поверхности
