@@ -1,8 +1,9 @@
 # Ecosystem
 
 Шаблоны `stit-core/*` форкаются в репо клиентской орги `<org>/*`; форки одной орги лежат в корне
-проекта `~/git/<org>/` sibling-checkout'ами (`../<name>`). Этот шаблон — `telegram-bot-template` →
-форк `<org>/<bot>`, папка `<bot>/` корня: Telegram-бот на `aiogram` + `aiogram_dialog` поверх
+проекта `~/git/<org>/` (он заводится из шаблона корня `harness-template`) sibling-checkout'ами
+(`../<name>`). Этот шаблон — `telegram-bot-template` → форк `<org>/<bot>`, папка `<bot>/` корня:
+Telegram-бот на `aiogram` + `aiogram_dialog` поверх
 `pylibinfra[tgbotkit]`. Бот — тонкий клиент продуктовых бэкендов: бизнес-данные и логика живут там
 (HTTP API + события NATS), сам бот владеет только своим state в Redis (FSM/диалоги/dedup/identity-link).
 
@@ -15,6 +16,7 @@
 
 | Шаблон → форк | Роль |
 |---|---|
+| `harness-template` → `<org>/harness` | корень проекта: карта проекта `CLAUDE.md`, общие настройки сессии, скиллы корня |
 | `business-strategy-template` → `<org>/strategy` | design-time source of truth: бизнес, AJTBD, SWOT, карта гипотез, карта процесса-опыта, продукты (vision/surface, interface — карта реализации историй, screens, fsd, слой страницы сайта, дизайн, telegram-bot-flow — дизайн диалогов бота, mobile, services + domains), ИТ-периметр |
 | `project-infra-template-compose` → `<org>/infra` | runtime проекта (docker-compose на VPS) и хаб: программы сквозных задач, выкатка тегов (`make bump`) |
 | `go-backend-template` → `<org>/backend` | Go-сервис — обычно продуктовый бэкенд бота |
@@ -24,7 +26,7 @@
 | `mobile-template` → `<org>/mobile` | KMP-приложение Android + iOS; релиз — в магазины |
 
 Библиотеки: `pylibinfra` — Python-киты, рантайм этого бота (`tgbotkit` и соседние киты);
-`golibinfra` — Go-киты Go-сервисов.
+`golibinfra` — Go-киты Go-сервисов. Итого 8 шаблонов и 2 библиотеки.
 
 ## Как сюда приходят агенты
 
