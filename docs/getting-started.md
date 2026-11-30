@@ -11,7 +11,13 @@
 1. Gitea → `telegram-bot-template` → **Use this template** → `<org>/<bot>`.
 2. Клон — в корень проекта `~/git/<org>/`
    ([`project-root.md`](https://github.com/stit-core/project-infra-template-compose/blob/main/docs/reference/project-root.md)):
-   `git clone git@git.stit.tech:<org>/<bot>.git ~/git/<org>/<bot> && cd ~/git/<org>/<bot>`.
+   `git clone git@git.stit.tech:<org>/<bot>.git ~/git/<org>/<bot> && cd ~/git/<org>/<bot>`. Remote
+   шаблона — без его тегов, push в него закрыт: иначе случайный push проекта уйдёт в шаблон, а через его
+   зеркало — на GitHub.
+   ```bash
+   git remote add --no-tags template git@git.stit.tech:stit-core/telegram-bot-template.git
+   git remote set-url --push template no_push
+   ```
 3. Один раз на машину — доступ к приватным модулям той же Gitea:
    `git config --global url.git@git.stit.tech:.insteadOf https://git.stit.tech/`.
 4. `make setup` — зависимости (`uv sync`) + git-хуки.

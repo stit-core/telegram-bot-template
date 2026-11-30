@@ -38,8 +38,8 @@ stateless, весь state (FSM/диалоги/dedup/identity-link) живёт в
 
 - [ ] Юзер явно сказал OK на релиз (тег + push — действие видимое вне репо).
 - [ ] `make status` показывает: `main`, working tree clean, нет активных не-release планов.
-- [ ] `make check` зелёный (ruff + import-linter + mypy + lock-check + pytest). Нет — стоп →
-      `triage-failure`.
+- [ ] `make check` зелёный (планы + ruff + import-linter + mypy + lock-check + pytest).
+      Нет — стоп → `triage-failure`.
 - [ ] **Startup-smoke зелёный** (`pytest -k collision` / `test_composition`): контейнер собирается,
       `setup_dialogs` не ловит коллизий StatesGroup — кривой State-граф не виден юнит-тестам, но
       уронит бот на старте в проде.
@@ -84,7 +84,7 @@ make release VERSION=vX.Y.Z
 
 ## Handoff (выполняется в хабе, не здесь)
 
-`make release` сам печатает блок `=== INFRA HANDOFF ===`:
+`make release` сам печатает блок с заголовком канона хаба `=== INFRA HANDOFF · <org>/bot vX.Y.Z ===`:
 
 - `BOT_TAG → <v>` (один образ);
 - **накопленный handoff** — `release.sh` собирает разделы `## Handoff` активных планов

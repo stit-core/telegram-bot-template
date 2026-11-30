@@ -28,7 +28,10 @@ VERSION="${1:-}"
 BR=$(git rev-parse --abbrev-ref HEAD)
 SHA=$(git rev-parse --short HEAD)
 # image-path выводим из origin (host/org), чтобы шаблон работал без правки при форке.
+# Userinfo http(s)-origin (токен) снимается до разбора и в вывод не идёт; git@ в ssh-адресе
+# остаётся: по нему адрес и разбирается.
 ORIGIN=$(git remote get-url origin 2>/dev/null) || fail "нет git remote origin"
+ORIGIN=$(echo "$ORIGIN" | sed -E 's#^(https?://)[^@/]*@#\1#')
 HOST=$(echo "$ORIGIN" | sed -E 's#^(git@|ssh://git@|https?://)([^:/@]+)[:/].*#\2#')
 ORG=$(echo "$ORIGIN" | sed -E 's#^(git@|ssh://git@|https?://)[^:/@]+[:/]([^/]+)/.*#\2#')
 IMAGE="${REGISTRY:-$HOST}/$ORG/bot:$VERSION"
@@ -85,8 +88,9 @@ docker buildx build --platform linux/amd64 --push \
 echo "✓ released $IMAGE"
 
 # --- агрегированный INFRA-HANDOFF ---
+# Заголовок — форма канона хаба «<org>/<svc> vX.Y.Z»: сервис бота в хабе — bot.
 echo
-echo "=== INFRA HANDOFF · передай инфра-админу out-of-band ==="
+echo "=== INFRA HANDOFF · $ORG/bot $VERSION ==="
 echo "BOT_TAG → $VERSION   (один образ; migrate-образа нет, бот stateless)"
 
 # Handoff активных планов: разделы `## Handoff` в .claude/plans/*.md (validate-plan.sh --handoff).
