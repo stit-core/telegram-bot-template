@@ -56,7 +56,8 @@ features-ориентированный — фича `features/<feature>/{dialog
 ## Команды
 
 Единый интерфейс `make <verb>`; `make help` — полный список. Канонический gate перед claim
-«готово»/push — **`make check`** = `ruff format --check` + `ruff check` + `lint-imports` +
+«готово»/push — **`make check`** = проверка планов (`scripts/validate-plan.sh`) +
+`ruff format --check` + `ruff check` + `lint-imports` +
 `mypy src tests` + `uv lock --check` + `pytest` с полом покрытия (`COVER_FLOOR`, Makefile).
 `make run` — локальный polling-бот. `make test-integration`
 — тесты с Docker (testcontainers redis/nats). Зависимости — `uv` (`make lock`/`make sync`).

@@ -81,8 +81,8 @@ claude                 # → /init-service
   [`docs/reference/dialog-mapping.md`](docs/reference/dialog-mapping.md).
 - **Тесты** — unit, flow (`BotClient` + фейк бэкенда `FakeApiClient`), integration
   (testcontainers redis/nats), startup-smoke (коллизии `StatesGroup`).
-- **Gate** — `make check` = ruff format/check + import-linter + mypy (src+tests) + lock-check +
-  pytest с полом покрытия (pre-push хук).
+- **Gate** — `make check` = проверка планов + ruff format/check + import-linter +
+  mypy (src+tests) + lock-check + pytest с полом покрытия (pre-push хук).
 
 ## Команды
 
@@ -90,7 +90,7 @@ claude                 # → /init-service
 [`CLAUDE.md`](CLAUDE.md); точка входа в сессию — `/smartdev`.
 
 ```bash
-make check     # ruff/import-linter/mypy/lock-check/pytest+cover-floor (gate перед push)
+make check     # планы/ruff/import-linter/mypy/lock-check/pytest+cover-floor (gate перед push)
 make run       # локальный polling-бот (нужен BOT_TOKEN)
 make test-integration   # тесты с Docker (testcontainers redis/nats)
 make release VERSION=vX.Y.Z   # образ в registry (skill /release)

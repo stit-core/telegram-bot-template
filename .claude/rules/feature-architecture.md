@@ -89,5 +89,5 @@ paths:
 - Новый HTTP-вызов — метод pkg-клиента + respx-тест в `tests/pkg/`, не сырой `httpx` в фиче.
 - `policy`/`views`/валидаторы покрыты unit-тестами; flow — `dialog`-тестами (rule `tests-pipeline`).
 - Новая инфра-механика (middleware/runtime) — не сюда, а PR в `tgbotkit` (rule `tgbotkit-boundary`).
-- Перед claim «готово» — `make check` зелёный (ruff + import-linter (7 контрактов) +
+- Перед claim «готово» — `make check` зелёный (планы + ruff + import-linter (7 контрактов) +
   mypy src+tests + lock-check + pytest с полом покрытия).

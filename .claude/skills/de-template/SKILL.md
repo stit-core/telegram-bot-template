@@ -88,7 +88,7 @@ description: Развернуть форк telegram-bot-template в самост
 ## Verify
 
 ```bash
-make check           # ruff + import-linter + mypy + pytest
+make check           # планы + ruff + import-linter + mypy + pytest
 uv run pytest -k collision   # startup-smoke: setup_dialogs без коллизий StatesGroup
 ```
 

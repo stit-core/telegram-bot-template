@@ -57,7 +57,10 @@ cover-check: ## тесты + пол покрытия COVER_FLOOR (гейт)
 lock-check: ## uv.lock не дрейфует от pyproject (аналог gen-check)
 	uv lock --check
 
-check: ## КАНОНИЧЕСКИЙ gate: fmt-check + lint + typecheck + lock-check + cover-check
+# Планы проверяет сам скрипт, без A=: вложенный $(MAKE) plan-check получил бы A= вызова, и
+# `make check A=--summary` вместо проверки печатал бы сводку с кодом 0.
+check: ## КАНОНИЧЕСКИЙ gate: plan-check + fmt-check + lint + typecheck + lock-check + cover-check
+	@echo "→ планы (.claude/plans/)"; bash scripts/validate-plan.sh
 	@echo "→ ruff format --check"; $(MAKE) -s fmt-check
 	@echo "→ lint (ruff + import-linter)"; $(MAKE) -s lint
 	@echo "→ mypy (src + tests)"; $(MAKE) -s typecheck

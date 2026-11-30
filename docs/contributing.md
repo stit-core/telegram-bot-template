@@ -50,7 +50,8 @@ prompt → /smartdev (cockpit: make status, читает активные пла
 
 ## Канонический gate
 
-`make check` = `ruff format --check` + `ruff check` + `lint-imports` (import-linter) +
+`make check` = проверка планов (`scripts/validate-plan.sh`) +
+`ruff format --check` + `ruff check` + `lint-imports` (import-linter) +
 `mypy src tests` + `uv lock --check` + `pytest -m "not integration and not e2e"` с полом покрытия
 (`COVER_FLOOR`). Startup-smoke (`pytest -k collision`: `setup_dialogs` без коллизий `StatesGroup`)
 входит в этот прогон и гоняется точечно после правок состояний: кривой State-граф не виден юнитам,
