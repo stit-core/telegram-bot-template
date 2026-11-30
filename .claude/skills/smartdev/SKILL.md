@@ -57,7 +57,7 @@ Entry-point сессии бота: за один проход собрать с�
 | `ATTENTION: syntax`, красный `make check` или тест (lint, mypy, import-linter, startup-smoke `emit_startup` — коллизия StatesGroup) | `triage-failure` (RED→GREEN разбор) |
 | `ATTENTION: infra-touch` (правки `config.py`/`.env*`/`Dockerfile`/`compose.dev.yml`/`pyproject.toml`/notification-subject) | `infra-handoff` (INFRA-HANDOFF до claim/коммита) |
 | Меняешь `State`/`StatesGroup` в `platform/dialogs/states.py` | `state-migration` (deprecation, не удаление живых State) |
-| Активный план `in-progress` | следующий открытый атом; чекпоинты — по правилам `plan` |
+| Активный план `in-progress` | следующий открытый атом; чекпоинты — по правилам `plan`; горизонт и масштаб — из первой строки «Где мы сейчас», нет её — назови умолчание «2–3 часа, до трёх шагов за раз» и не спрашивай |
 | Задача = новый флоу диалога (окна/переходы ещё не зафиксированы) | `dialog-deep-dive`, затем `scaffold` |
 | Задача содержательная (новый флоу/порт/подсистема, больше одного файла или слоя) | `plan` (декомпозиция и вопросы до кода) |
 | Задача = добавить блок (feature/dialog/window/backend-port/middleware/job/notification) | `scaffold` (вариант по типу блока) |
@@ -96,7 +96,7 @@ Entry-point сессии бота: за один проход собрать с�
 **Ветка:** `<branch>` <ahead/behind>
 **Критичное:** syntax <OK|BROKEN> · stack-drafts <none|…>   (или ATTENTION: <…>)
 **Infra-touch:** none / <файлы>
-**План:** `<slug>` <статус> → дальше S<N>  (или —)
+**План:** `<slug>` <статус> → дальше S<N> — <срок>: <что увидите>  (или —)
 
 ## Что висит
 - <TODO / незакрытый handoff / draft stack-артефакт>
@@ -104,7 +104,7 @@ Entry-point сессии бота: за один проход собрать с�
 ## Идеи в бэклоге (если активных планов нет)
 - <кандидаты из `.claude/plans/backlog.md`>
 
-## → Перехожу в <skill> / Продолжаю план с S<N>
+## → Перехожу в <skill> / Продолжаю план с S<N> (<срок>)
 <одна фраза почему>
 ```
 

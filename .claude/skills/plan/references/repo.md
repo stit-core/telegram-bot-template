@@ -15,6 +15,8 @@
   (`CLAUDE.md` § Git workflow).
 - **Типовые проверки шагов:** `uv run pytest tests/unit/test_<x>.py` → PASS · `make test` → PASS ·
   `make typecheck` → без ошибок · `make lint` → чисто · `make check` → зелёный.
+- **Показ результата:** диалог — flow-тестом на `BotClient` (`make test`), окна — HTML-превью (skill
+  `/preview-flow`, отдельная установка — с согласия); `make run` — с токеном, его вводит человек.
 - **Особые шаги:** изменение `StatesGroup`/`State` ведётся по skill `/state-migration` (deprecation
   вместо удаления: живые диалоги пользователей должны пережить деплой); новый флоу диалога с нуля —
   сначала `/dialog-deep-dive`, план строится поверх его артефакта; новая инфра-механика (middleware,
