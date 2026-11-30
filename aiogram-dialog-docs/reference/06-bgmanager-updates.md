@@ -23,9 +23,9 @@ status: reference
 
 ## TL;DR (как это работает в одном абзаце)
 
-Внутри обычного хэндлера у вас есть полноценный `DialogManager`, привязанный к
-текущему апдейту, чату и стеку. Как только вы выходите за пределы хэндлера
-(фоновая `asyncio.Task`, webhook от платёжки, брокер сообщений, хэндлер, который
+Внутри обычного хендлера у вас есть полноценный `DialogManager`, привязанный к
+текущему апдейту, чату и стеку. Как только вы выходите за пределы хендлера
+(фоновая `asyncio.Task`, webhook от платёжки, брокер сообщений, хендлер, который
 хочет тронуть **другого** пользователя/чат), полноценного менеджера у вас нет —
 нет «текущего апдейта». Тогда вы берёте **background manager** (`BgManager`),
 реализующий узкий протокол `BaseDialogManager` (`start` / `done` / `switch_to` /
@@ -47,12 +47,12 @@ aiogram-диспетчер** (`Updater.notify`). Диспетчер находи
 у вас нет:
 
 * фоновые задачи (`asyncio.create_task`, прогресс-бары, долгие операции);
-* http / broker хэндлеры (вебхуки платёжек, очереди, внешние события);
-* хэндлеры, которые обновляют диалог **другого** пользователя/чата.
+* http / broker хендлеры (вебхуки платёжек, очереди, внешние события);
+* хендлеры, которые обновляют диалог **другого** пользователя/чата.
 
 Важное ограничение из доки (`docs/bg/index.rst:11`): «вы **не можете** использовать
-обычный `dialog_manager` вне aiogram-dialog-хэндлера». Обычный менеджер живёт
-ровно один апдейт (создаётся `ManagerMiddleware`, по выходу из хэндлера
+обычный `dialog_manager` вне aiogram-dialog-хендлера». Обычный менеджер живёт
+ровно один апдейт (создаётся `ManagerMiddleware`, по выходу из хендлера
 `close_manager()` обнуляет ему `_data`/`_event` — `manager.py:621`). Поэтому для
 всего, что снаружи, существует `BgManager`.
 
@@ -71,13 +71,13 @@ aiogram-диспетчер** (`Updater.notify`). Диспетчер находи
 | Откуда | Как | Ссылка |
 |---|---|---|
 | Результат `setup_dialogs` | `dialog_bg_factory = setup_dialogs(dp)` | `docs/bg/index.rst:55`, `setup.py:253` |
-| Inject в любой aiogram-хэндлер | аргумент `dialog_bg_factory: BgManagerFactory` | `docs/bg/index.rst:41` |
+| Inject в любой aiogram-хендлер | аргумент `dialog_bg_factory: BgManagerFactory` | `docs/bg/index.rst:41` |
 | Inject по ключу в middleware | `data[BG_FACTORY_KEY]`, `BG_FACTORY_KEY = "dialog_bg_factory"` | `manager_middleware.py:17,79` |
-| Из dialog-хэндлера | `manager.middleware_data["dialog_bg_factory"]` | `docs/bg/index.rst:62` |
+| Из dialog-хендлера | `manager.middleware_data["dialog_bg_factory"]` | `docs/bg/index.rst:62` |
 
 Фабрика прокидывается **во все** observers через `BgFactoryMiddleware` как
 **outer**-middleware (`setup.py:168-170`, `manager_middleware.py:62-80`), поэтому
-ключ `dialog_bg_factory` доступен в любом хэндлере/мидлваре, зарегистрированном
+ключ `dialog_bg_factory` доступен в любом хендлере/middleware, зарегистрированном
 после `setup_dialogs`.
 
 ### Сигнатура `BgManagerFactory.bg` (`api/protocols/manager.py:83`, реализация `bg_manager.py:292`)
@@ -155,7 +155,7 @@ def bg(
 
 ---
 
-## 4. Методы BgManager (что доступно вне хэндлера)
+## 4. Методы BgManager (что доступно вне хендлера)
 
 Все методы — `async`, возвращают `None`, и **ничего не делают синхронно**: они
 лишь ставят искусственный апдейт в очередь loop'а (через `Updater.notify`) и сразу
@@ -260,7 +260,7 @@ async with bg_manager.fg() as manager:   # manager: DialogManager (полноц�
   `bg_manager.py:280-284`), затем `await task`.
 
 > Важно: `DialogManagerImpl.fg()` — это просто `yield self` (`manager.py:617-619`),
-> т.е. внутри обычного хэндлера `fg()` ничего не пересоздаёт. А вот `BgManager.fg()`
+> т.е. внутри обычного хендлера `fg()` ничего не пересоздаёт. А вот `BgManager.fg()`
 > — это полноценный «вход» в диалог через диспетчер. Внутри `with` все изменения
 > происходят в захваченном контексте и атомарно сохраняются context_saver'ом по
 > завершении обработчика.
@@ -488,8 +488,8 @@ await bg.switch_to(SomeSG.next, show_mode=ShowMode.DELETE_AND_SEND)
   `updater.py:18-24`). Несколько подряд `bg.update()` из плотного цикла без
   `await asyncio.sleep` могут наложиться, перегнать друг друга и упереться в
   flood-limit Telegram при частых edit. Дросселируйте частоту обновлений
-  (как в примерах — `sleep(1)`), и помните: between-апдейт изменения
-  `dialog_data` видны только если они были сохранены (context_saver) предыдущим
+  (как в примерах — `sleep(1)`), и помните: межапдейтные изменения
+  `dialog_data` видны, только если они были сохранены (context_saver) предыдущим
   обработчиком.
 
 * **`fg()` сериализует доступ к контексту/стеку.** Пока вы внутри `async with

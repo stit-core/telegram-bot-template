@@ -10,7 +10,7 @@ status: draft
 ## Identity
 <Имя проекта (`[project] name` в `pyproject.toml`), package path (`src/bot` — внутренний namespace;
 многие форки оставляют `bot`), одно-строчное описание роли бота.>
-<`project-slug` + `surface`: slug продукта и bot-поверхность в соседнем стратегии-репо —
+<`project-slug` + `surface`: slug продукта и bot-поверхность в соседнем репо стратегии —
 `/dialog-deep-dive`/`/scaffold` читают дизайн из
 `<strategy-path>/docs/projects/<project-slug>/telegram-bot-flow/<surface>/`. `strategy-path`: путь к
 форку `<org>/strategy` (дефолт `../strategy` — sibling-чекаут). На каноническом шаблоне не задан.>
@@ -31,4 +31,4 @@ build-arg) и в стартовый лог. Что логируется на с�
 - `SERVICE_VERSION`/`GIT_COMMIT` в build/release (build-arg → ENV образа → `AppConfig`)
 - лог `"starting" service/version/commit`>
 <NB: `project-slug`/`surface`/`strategy-path` из § Identity — не код-вывод de-template, а указатель,
-по которому `/dialog-deep-dive` и `/scaffold` находят дизайн диалогов в соседнем стратегии-репо.>
+по которому `/dialog-deep-dive` и `/scaffold` находят дизайн диалогов в соседнем репо стратегии.>

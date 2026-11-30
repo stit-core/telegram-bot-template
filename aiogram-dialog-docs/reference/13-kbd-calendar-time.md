@@ -126,7 +126,7 @@ calendar = Calendar(id='calendar', on_click=on_date_selected)
 |------|-----|--------|---------------------|
 | `firstweekday`   | `int` | `0`  | Первый день недели (0 = понедельник, как `date.weekday()`). Влияет на выравнивание сетки дней и порядок шапки дней недели. Используется в `_render_days`/`_render_week_header`. |
 | `timezone`       | `timezone` | `datetime.now().astimezone().tzinfo` | TZ для вычисления «сегодня» (`get_today`, `calendar_kbd.py:94`). На выбранную дату НЕ влияет — только подсветка today. ВНИМАНИЕ: дефолт вычисляется один раз при импорте модуля (см. подводные камни). |
-| `min_date`       | `date` | `date(1900,1,1)`   | Нижняя граница выбора. Дни/месяцы/годы ниже неё рендерятся `empty_button()` и пэйджер блокируется. |
+| `min_date`       | `date` | `date(1900,1,1)`   | Нижняя граница выбора. Дни/месяцы/годы ниже неё рендерятся `empty_button()` и пейджер блокируется. |
 | `max_date`       | `date` | `date(2100,12,31)` | Верхняя граница выбора. |
 | `month_columns`  | `int` | `3`  | Кол-во колонок в сетке месяцев (scope MONTHS). 12 месяцев / `month_columns` строк. |
 | `years_per_page` | `int` | `20` | Сколько лет на странице scope YEARS; также шаг перелистывания страниц лет и шаг `±YY`. |
@@ -139,7 +139,7 @@ calendar = Calendar(id='calendar', on_click=on_date_selected)
 ### 2.2. CalendarUserConfig (`calendar_kbd.py:115`)
 
 `@dataclass(frozen=True)`. Те же поля, но **все `Optional` и по умолчанию `None`**.
-Возвращается из `Calendar._get_user_config(...)` и мёржится в итоговый
+Возвращается из `Calendar._get_user_config(...)` и мерджится в итоговый
 `CalendarConfig` на каждом рендере. Позволяет менять конфиг динамически
 (например, `min_date` в зависимости от пользователя/данных).
 
@@ -210,7 +210,7 @@ async def render(
 ) -> list[list[InlineKeyboardButton]]: ...
 ```
 `offset` — опорная дата, `data` — данные из getter окна, `config` — уже
-смёрженный итоговый конфиг.
+смердженный итоговый конфиг.
 
 `callback_generator: CallbackGenerator = Callable[[str], str]` — функция,
 строящая callback_data кнопки из «полезной нагрузки». На практике это
@@ -244,7 +244,7 @@ CalendarDaysView(
   `[min_date, max_date]` или вне месяца — `empty_button()`.
 - Today определяется через `get_today(config.timezone)`; для него используется
   `today_text`/`today_style` вместо `date_text`.
-- Пэйджер целиком исчезает (`return []`), если и предыдущий, и следующий месяц
+- Пейджер целиком исчезает (`return []`), если и предыдущий, и следующий месяц
   выходят за границы (`calendar_kbd.py:329`).
 - В data для текста кнопки дня передаётся `{"date": <date>, "data": <getter-data>}`
   (`calendar_kbd.py:230`) — отсюда `{date:%d}` и доступ к `data` в кастомных Text.
@@ -283,8 +283,8 @@ CalendarYearsView(
 )
 ```
 `years_per_page` лет, сетка `years_columns`. Кнопка года → `YEAR<n>`, ведёт в
-MONTHS. Пэйджер `±years_per_page` (исчезает, если обе стрелки — заглушки).
-Заголовка как такового нет — только сетка + пэйджер.
+MONTHS. Пейджер `±years_per_page` (исчезает, если обе стрелки — заглушки).
+Заголовка как такового нет — только сетка + пейджер.
 
 > Все три view принимают `callback_generator` первым позиционным; остальное —
 > keyword. Дефолтные `*_TEXT` — это `Format(...)`-объекты, объявленные в начале
@@ -502,7 +502,7 @@ TimeSelect("time", button_selected_style=Style(style="success"))
 | **offset инициализируется лениво** | Если `current_offset` не задан, при первом рендере ставится `today` и сохраняется (`calendar_kbd.py:891`). До первого рендера `get_offset()` вернёт `None`. |
 | **Невалидный scope → DAYS** | `get_scope` молча падает в `DAYS` при битом значении (есть `# LOG` TODO, `calendar_kbd.py:904`). |
 | **`set_scope`/`set_offset` сами не перерисовывают** | Они только меняют `widget_data`. Перерисовка произойдёт штатно при обработке апдейта; в кастомных потоках может понадобиться `manager.show()`/`update()`. |
-| **`years_per_page` ≠ `years_columns*rows` строго** | Сетка лет идёт `range(0, years_per_page, years_columns)` — если `years_per_page` не кратно `years_columns`, последняя строка будет содержать лишние года за `years_per_page` (цикл по column фиксированной ширины). Подбирайте кратные значения (дефолт 20/5 кратен). |
+| **`years_per_page` ≠ `years_columns*rows` строго** | Сетка лет идёт `range(0, years_per_page, years_columns)` — если `years_per_page` не кратно `years_columns`, последняя строка будет содержать лишние годы за `years_per_page` (цикл по column фиксированной ширины). Подбирайте кратные значения (дефолт 20/5 кратен). |
 | **TimeSelect: порядок аргументов** | 2-й позиционный — `when`, не колбэк. Передавайте колбэки только по имени. |
 | **TimeSelect: `value` = None пока не выбраны оба** | `get_value`/`on_value_changed` вернут `None`, если выбран только час или только минута. Учитывайте при валидации. |
 | **TimeSelect: нет масштабов/секунд** | Только часы 0..23 и минуты с фиксированным шагом; секунд нет, AM/PM нет. Для нестандартного шага — `minute_precision`. |

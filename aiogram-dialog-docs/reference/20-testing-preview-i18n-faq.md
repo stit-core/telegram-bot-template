@@ -72,7 +72,7 @@ class BotClient:
 
 Внутренние: `_new_update_id`, `_new_message_id`, `_new_message`, `_new_callback`.
 В `_new_callback` есть проверка `if not button.callback_data: raise ValueError` — то есть
-кликать можно только по кнопкам с callback_data (не по `Url`/`WebApp`/реплай-кнопкам).
+кликать можно только по кнопкам с callback_data (не по `Url`/`WebApp`/reply-кнопкам).
 
 **Ввод текста** делается тем же `send("любой текст")` — он попадёт в `MessageInput`/`TextInput`
 активного окна. Отдельного метода для нажатия reply-кнопок нет; reply-кнопки aiogram-dialog

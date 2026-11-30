@@ -16,8 +16,8 @@ tags: [common, whenable, when, managed, find, getter, data, custom-widget, busin
 обёртки `Managed*`, поиск виджетов `find`, нормализацию обработчиков событий и полный поток данных
 от getter-ов к рендеру. В конце — раздел про бизнес-чаты и группы (`group_business`).
 
-> **Важно про версию.** В задании упомянуты `GeneratorType` и `register_callback` в
-> `widget_event.py` — в этой ревизии их **нет**. Поток обработчиков нормализуется только через
+> **Важно про версию.** `GeneratorType` и `register_callback` в `widget_event.py` в этой ревизии
+> **нет**. Поток обработчиков нормализуется только через
 > `SimpleEventProcessor` (см. раздел «WidgetEventProcessor»). Поддержки генераторов / списка
 > обработчиков в `ensure_event_processor` тоже нет — это либо более старое, либо более позднее
 > API. Не закладывайтесь на него в шаблоне.
@@ -523,7 +523,7 @@ class SwitchInlineQueryCurrentChat(SwitchInlineQuery):   # docs custom_widgets e
 
 > **Критично (docs/widgets/custom_widgets/index.rst:9):** создавайте `InlineKeyboardButton`
 > **заново на каждом рендере**, не переиспользуйте экземпляр между рендерами — библиотека
-> мутирует `callback_data` (вставляет intent id). Кэшированная кнопка приведёт к битым callback'ам.
+> мутирует `callback_data` (вставляет intent id). Кешированная кнопка приведёт к битым callback'ам.
 
 Если у виджета есть состояние — добавь свой `Managed*`-класс и переопредели `managed()`:
 
@@ -559,8 +559,8 @@ await bg.start(MyStateGroup.MY_STATE, mode=StartMode.RESET_STACK)
 
 - **Топики (threads):** стеки между топиками изолированы; для запуска в другом топике передайте
   `thread_id` в `.bg()`. В рендере `thread_id` и `business_connection_id` берутся из
-  `EventContext` (`window.py:159-165`) — окно само адресует сообщение в нужный чат/тред/бизнес-
-  подключение.
+  `EventContext` (`window.py:159-165`) — окно само адресует сообщение в нужный
+  чат/тред/бизнес-подключение.
 - **Ограничение доступа:** `AccessSettings(user_ids=[...])` при `start(...)`. Если не задано —
   копируется из последнего диалога в стеке. Сейчас поддерживается только проверка по `user.id`;
   своя логика — через протокол `StackAccessValidator` в `setup_dialogs`.
@@ -576,7 +576,7 @@ await bg.start(MyStateGroup.MY_STATE, mode=StartMode.RESET_STACK)
 
 - `Text`/`Keyboard`/`Input`/`Media`/`LinkPreview` базы (`widgets/*/base.py`) наследуют
   `Whenable` + `Actionable`/`BaseWidget` из этой зоны.
-- `Window`/`Dialog` (зона окна/диалога) дергают `render_*`/`process_*`/`find`/`load_data` —
+- `Window`/`Dialog` (зона окна/диалога) дёргают `render_*`/`process_*`/`find`/`load_data` —
   точки сшивки именно здесь.
 - `DialogManager.find` (зона менеджера) — единственный «правильный» вход в `find` + `managed`.
 - `setup_dialogs(getter=...)` (зона setup) кладёт глобальный getter в `manager._getter`.

@@ -119,7 +119,7 @@ OnPageChangedVariants = OnPageChanged | WidgetEventProcessor | None
 ```
 
 `on_page_changed` принимается всеми скроллами (через `BaseScroll.__init__`) и
-оборачивается `ensure_event_processor(...)`. Сигнатура коллбэка:
+оборачивается `ensure_event_processor(...)`. Сигнатура колбэка:
 `(event, managed_scroll, manager)`.
 
 **`sync_scroll(scroll_id, on_page_chaged=None)`** (`scroll.py:84`) — фабрика
@@ -175,7 +175,7 @@ class ScrollingGroup(Group, BaseScroll):
 | `width` | `int \| None` | Колонок в ряду (наследуется от `Group`). `None` — не перекомпоновывать. |
 | `height` | `int` | **Кнопок-строк на странице.** Дефолт `0` — см. подводный камень. |
 | `when` | `WhenCondition` | Скрыть весь виджет по условию. |
-| `on_page_changed` | `OnPageChangedVariants` | Коллбэк смены страницы. |
+| `on_page_changed` | `OnPageChangedVariants` | Колбэк смены страницы. |
 | `hide_on_single_page` | `bool` | Прятать встроенный пейджер, если страница одна. |
 | `hide_pager` | `bool` | Никогда не рисовать встроенный пейджер (управление снаружи). |
 
@@ -312,7 +312,7 @@ class NumberedPager(BasePager):
   одну строку (Telegram режет до 8). Поля в тексте: `target_page1`, `current_page1`,
   `pages` и т.д.
 - Стили: `current_page_style=Style(ButtonStyle.SUCCESS)` для подсветки текущей
-  (см. `example/mega/.../scrolls.py:149`). Требует aiogram c поддержкой
+  (см. `example/mega/.../scrolls.py:149`). Требует aiogram с поддержкой
   `ButtonStyle` (новые версии). `EMPTY_STYLE` (`widgets/style/base.py:149`) —
   нейтрально, ничего не добавляет.
 
@@ -400,7 +400,7 @@ class ListGroup(Keyboard, BaseScroll):
 | `items` | `str \| Callable \| MagicFilter \| Sequence` | Источник списка (через `get_items_getter`, см. `common/items.py`). |
 | `when` | `WhenCondition` | Скрыть весь виджет. |
 | `page_size` | `int` | `0` — без пагинации (всё на одной странице, `get_page_count→1`). |
-| `on_page_changed` | вариант | Коллбэк смены страницы. |
+| `on_page_changed` | вариант | Колбэк смены страницы. |
 
 `items` принимает: строку-ключ getter (`itemgetter`), `MagicFilter` (`F["..."]`),
 произвольный `Callable[[data], Sequence]`, либо готовую `Sequence`
@@ -443,7 +443,7 @@ callback `id:<item_id>:<rest>` разбирается: `item_id, callback_data =
 
 ### 5.5. Состояние страницы у ListGroup (`get_page`/`set_page`, `:138`)
 
-Хитрость: страница `ListGroup` хранится в **`SubManager` c `item_id=""`** (пустая
+Хитрость: страница `ListGroup` хранится в **`SubManager` с `item_id=""`** (пустая
 строка), т.е. в `widget_data[id][""]`. Это отделяет состояние пагинации от
 состояния отдельных элементов (`widget_data[id][<item_id>]`).
 `get_page_count` (`:54`): `1` при `page_size==0`, иначе по числу items.
@@ -564,7 +564,7 @@ check = lg.find_for_item("check", item_id="apple")  # ManagedCheckbox для 'ap
     У `List` (текст) дефолт `page_size=None` с тем же смыслом «всё на одной».
 
 11. **`on_page_changed` вызывается даже без реальной смены страницы**
-    (`scroll.py:73-78`). Не закладывайтесь на то, что коллбэк = «страница точно
+    (`scroll.py:73-78`). Не закладывайтесь на то, что колбэк = «страница точно
     изменилась».
 
 12. **`get_page_count(data)` у `ManagedScroll` требует `data`** (словарь окна),

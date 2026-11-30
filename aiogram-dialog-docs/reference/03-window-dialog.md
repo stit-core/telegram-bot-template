@@ -51,8 +51,8 @@ class Window(WindowProtocol):
 > ВАЖНО: все параметры после `*widgets` — **keyword-only**. `state` обязателен.
 > В исходном develop-коде **нет** отдельного `disable_web_page_preview` как
 > рабочей опции — он deprecated и при ненулевом значении транслируется в
-> `LinkPreview(is_disabled=True)`. (В формулировке задачи фигурирует
-> `disable_web_page_preview=` — он существует, но как deprecated-shim.)
+> `LinkPreview(is_disabled=True)`. (Параметр `disable_web_page_preview=`
+> при этом существует — как deprecated-shim.)
 
 | Параметр | Тип | Дефолт | Назначение |
 |---|---|---|---|
@@ -173,8 +173,8 @@ class Dialog(Router, DialogProtocol):
     ): ...
 ```
 
-> В задаче упомянут параметр `windows` — это `*windows` (позиционный варарг,
-> минимум одно окно).
+> Параметр `windows` — это `*windows` (позиционный варарг, минимум одно
+> окно).
 
 | Параметр | Тип | Дефолт | Назначение |
 |---|---|---|---|
@@ -467,7 +467,7 @@ manager.load_data()  <  Dialog.getter  <  Window.getter
   `LinkPreview` — собираются в Window. (Зоны виджетов — отдельно.)
 - **DialogManager** (`manager/manager.py`): драйвер lifecycle. Вызывает
   `process_start`/`process_close`/`process_result`, `render`, `show`.
-  `show()` (`manager.py:380`) дергает `dialog.render(self)`, проставляет
+  `show()` (`manager.py:380`) дёргает `dialog.render(self)`, проставляет
   `show_mode`, отправляет/редактирует сообщение через `message_manager`.
 - **NewMessage** (`api/entities/new_message.py:41`): датакласс — результат
   рендера; поля `chat, thread_id, business_connection_id, text, reply_markup,
@@ -589,7 +589,7 @@ product  = Dialog(Window(..., state=Product.show, getter=product_getter),
     закрываемый диалог); **`on_process_result` — ПОСЛЕ** возврата к родителю.
     Window-хук `on_process_result` пропускается, если Dialog-хук сменил контекст.
 12. **`_need_refresh`:** в группах при `processed == False` авто-перерисовки НЕ
-    будет (только в личке). Если обработчик ничего не вернул `True`, в группе
+    будет (только в личке). Если ни один обработчик не вернул `True`, в группе
     окно не обновится само.
 13. **intent-id срезается из callback_data** до передачи в виджет
     (`remove_intent_id`); не рассчитывайте увидеть служебный префикс в

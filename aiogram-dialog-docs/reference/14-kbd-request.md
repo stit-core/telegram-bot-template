@@ -19,7 +19,7 @@ absent_widgets:
   - RequestUsers
   - RequestChat
 tags: [kbd, reply-keyboard, KeyboardButton, request, markup-factory]
-related_zones: [18 (markup-фабрики), 17 (MessageInput), стиль кнопок Style]
+related_zones: [18 (markup-фабрики), 16 (MessageInput), стиль кнопок Style]
 ---
 
 # Зона 14 — Request-кнопки reply-клавиатуры
@@ -248,7 +248,7 @@ from aiogram_dialog.widgets.kbd import RequestContact, RequestLocation, RequestP
 > сборке aiogram, где у `KeyboardButton` нет этих полей, pydantic-модель сложит
 > их в `model_extra` (aiogram использует `extra="allow"`), и они уйдут в API как
 > неизвестные параметры. При `EMPTY_STYLE` оба значения `None`, поэтому риск
-> минимален, но если задавать реальный `Style(...)` — проверь, что ваша версия
+> минимален, но если задавать реальный `Style(...)` — проверьте, что ваша версия
 > aiogram/Telegram это поддерживает.
 
 ---
@@ -365,9 +365,9 @@ MessageInput(
 - `process_message` сначала прогоняет фильтры, потом зовёт `func`. Возврат
   `True` означает «событие обработано, не пробрасывать дальше».
 
-> Альтернатива `MessageInput` — позиционный коллбэк окна `on_message` через
-> `Window(..., on_message=...)` или внешний `@router.message(...)` хэндлер. Но
-> при внешнем хэндлере ты теряешь связку с текущим контекстом диалога, если
+> Альтернатива `MessageInput` — позиционный колбэк окна `on_message` через
+> `Window(..., on_message=...)` или внешний `@router.message(...)` хендлер. Но
+> при внешнем хендлере ты теряешь связку с текущим контекстом диалога, если
 > сообщение не было reply на сообщение бота с inline-кнопками (см. §9).
 
 ---
@@ -490,7 +490,7 @@ class RequestUsers(Keyboard):
    (`window.py:38`). Telegram запрещает поля `request_*` в inline-кнопках.
 2. **Нет on_click / нет callback.** `process_callback` всегда `False`. Результат
    ловится ТОЛЬКО входящим сообщением (`MessageInput`/`on_message`/внешний
-   хэндлер по нужному `content_type`).
+   хендлер по нужному `content_type`).
 3. **Нет `widget_id`.** Конструкторы не принимают `id` → `manager.find()` их не
    найдёт; управлять/читать состояние нельзя (его и нет).
 4. **Default stack.** Результат корректно доезжает до диалога преимущественно в
@@ -518,7 +518,7 @@ class RequestUsers(Keyboard):
 - **Зона 18 (markup-фабрики):** `ReplyKeyboardFactory`,
   `transform_to_reply_keyboard`, `add_intent_id`, кодирование callback в тексте —
   именно туда попадают Request-кнопки. Дефолт `InlineKeyboardFactory`.
-- **Зона 17 / input:** `MessageInput` (`widgets/input/base.py`) — основной
+- **Зона 16 / input:** `MessageInput` (`widgets/input/base.py`) — основной
   способ поймать contact/location/poll.
 - **Style:** `StyleWidget` / `Style` / `EMPTY_STYLE`
   (`widgets/style/base.py`) — общий механизм стилизации кнопок,

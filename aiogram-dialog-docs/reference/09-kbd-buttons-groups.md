@@ -201,7 +201,7 @@ class Actionable(BaseWidget):
   `current_context().widget_data[widget_id]`. Для `Button` не используется (кнопка
   без состояния), но это общий механизм для stateful-виджетов.
 - `BaseWidget.managed(manager)` (`common/base.py:8`) по умолчанию возвращает `self`.
-  У `Button`/`Url`/контейнеров своего managed-обёртчика нет, поэтому
+  У `Button`/`Url`/контейнеров своей managed-обёртки нет, поэтому
   `manager.find("go")` вернёт сам объект `Button`.
 
 ### 3.2. `Whenable` — `src/aiogram_dialog/widgets/common/when.py:56`

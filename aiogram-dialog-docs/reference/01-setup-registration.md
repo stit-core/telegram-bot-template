@@ -110,7 +110,7 @@ def setup_dialogs(
 | `router` | `aiogram.Router` (обычно `Dispatcher`) | — (позиционный, единственный обязательный) | Корневой роутер, на который вешаются observer `aiogd_update`, дефолтные диалоги и вся цепочка middleware. |
 | `dialog_manager_factory` | `DialogManagerFactory \| None` | `None` | Фабрика `DialogManager` на каждое событие. Если `None` — собирается `DefaultManagerFactory` из `message_manager` + `media_id_storage` + `getter`. Если задан явно, то `message_manager` / `media_id_storage` / `getter` **игнорируются** (см. подводные камни). |
 | `message_manager` | `MessageManagerProtocol \| None` | `None` → `MessageManager()` | Объект, реально отправляющий/редактирующий/удаляющий сообщения в Telegram. Точка подмены для тестов и кастомной доставки. |
-| `media_id_storage` | `MediaIdStorageProtocol \| None` | `None` → `MediaIdStorage()` | Кэш `file_id` уже загруженных медиа (чтобы не перезаливать). По умолчанию — in-memory. |
+| `media_id_storage` | `MediaIdStorageProtocol \| None` | `None` → `MediaIdStorage()` | Кеш `file_id` уже загруженных медиа (чтобы не перезаливать). По умолчанию — in-memory. |
 | `stack_access_validator` | `StackAccessValidator \| None` | `None` → `DefaultAccessValidator()` | Проверка прав пользователя на чужой stack/context (групповые диалоги, `AccessSettings`). |
 | `events_isolation` | `BaseEventIsolation \| None` | `None` → `SimpleEventIsolation()` | Изоляция параллельной обработки апдейтов одного пользователя/чата (lock per stack). Прокидывается в `StorageProxy`. |
 | `getter` | `DataGetter \| None` | `None` | Глобальный геттер данных, добавляемый ко всем диалогам через фабрику (попадает в `DefaultManagerFactory.getter`). |
@@ -128,7 +128,7 @@ def setup_dialogs(
 7. `_register_middleware(...)` — навешивает всю цепочку (раздел 5).
 8. `return bg_manager_factory`.
 
-> **Историческая заметка (версии).** В задаче упомянута сигнатура `setup_dialogs(dp, *favourite_dialogs, registry=..., message_manager=..., media_id_storage=...)`. В изучаемом коммите такого API **нет**: нет ни `*favourite_dialogs`, ни параметра `registry`. `docs/migration.rst:31` подтверждает: `setup_dialogs` заменил `registry.setup_dp()`, и `DialogRegistry` стал внутренним — снаружи его не передают и обычно не создают. Все параметры теперь keyword-only (после `*`), кроме `router`.
+> **Историческая заметка (версии).** Сигнатуры `setup_dialogs(dp, *favourite_dialogs, registry=..., message_manager=..., media_id_storage=...)` в изучаемом коммите **нет**: нет ни `*favourite_dialogs`, ни параметра `registry`. `docs/migration.rst:31` подтверждает: `setup_dialogs` заменил `registry.setup_dp()`, и `DialogRegistry` стал внутренним — снаружи его не передают и обычно не создают. Все параметры теперь keyword-only (после `*`), кроме `router`.
 
 ---
 
@@ -236,7 +236,7 @@ class DialogRegistry(DialogRegistryProtocol):
 | `refresh()` (:75) | Полное пере-сканирование дерева роутеров через `collect_dialogs(self.router)`. Заполняет `_dialogs` и `_states_groups`, ставит `_loaded = True`. |
 | `_ensure_loaded()` (:57) | Ленивая загрузка: если `_loaded == False`, зовёт `refresh()`. |
 
-**Важная деталь `refresh` (`setup.py:75-91`):** при попытке зарегистрировать **две** разные `Dialog` с одной и той же `StatesGroup` бросается
+**Важная деталь `refresh` (`setup.py:75-91`):** при попытке зарегистрировать **два** разных `Dialog` с одной и той же `StatesGroup` бросается
 
 ```
 ValueError("StatesGroup '<name>' is used in multiple dialogs: '<d1>' and '<d2>'")

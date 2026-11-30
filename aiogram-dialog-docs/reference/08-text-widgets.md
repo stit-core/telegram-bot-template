@@ -294,8 +294,8 @@ class Jinja(Text):
 ```
 
 - `text` трактуется как **сам шаблон** (не имя файла): `StubLoader` (`jinja.py:44`) возвращает
-  переданную строку как исходник шаблона. `env.get_template(self.template_text)` кэширует
-  шаблоны по тексту (стандартный LRU-кэш Jinja).
+  переданную строку как исходник шаблона. `env.get_template(self.template_text)` кеширует
+  шаблоны по тексту (стандартный LRU-кеш Jinja).
 - В шаблон передаётся **весь `data`** (см. §1) как контекст: `{{ title }}`, `{% for x in items %}`,
   `{{ dialog_data['user']['weight'] }}`, фильтры `{{ animal|capitalize }}` и т.д.
 

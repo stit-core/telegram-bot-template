@@ -68,6 +68,6 @@ paths:
 
 - В `dialog_data`/`widget_data`/`start_data` — только JSON-примитивы (rule `storage-serialization`).
 - Новый/изменённый `State` → rule `state-lifecycle` (deprecation, не удаление живых).
-- Кнопки в flow-тестах локаются по `callback_data`/тексту (rule `tests-pipeline`).
+- Кнопки в flow-тестах ищут по `callback_data`/тексту (rule `tests-pipeline`).
 - `make check` зелёный (import-linter держит `dialogs → getters|handlers → views → usecase`
   и запрет `handlers`/`getters` → `policy`).

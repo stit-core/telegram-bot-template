@@ -44,7 +44,7 @@ paths:
 
 - Кликай по `callback_data`/тексту: `InlineButtonTextLocator("<key-или-текст>")` из
   `aiogram_dialog.test_tools.keyboard`. i18n в тесте не установлен → `I18NFormat` рендерит **ключ**
-  — локай по ключу (`"profile-edit-name"`), не по переводу.
+  — ищи по ключу (`"profile-edit-name"`), не по переводу.
 - После клика — `mm.reset_history()` перед следующим шагом; ассерт окна — `mm.one_message()`.
 
 ## TDD для багфиксов — обязательно

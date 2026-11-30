@@ -42,7 +42,7 @@
 | Тип | Класс / файл | Когда вы его получаете | Что умеет |
 |-----|--------------|------------------------|-----------|
 | `BaseDialogManager` | Protocol, `api/protocols/manager.py:24` | базовый контракт | только `done/start/switch_to/update/bg/fg` |
-| `DialogManager` | Protocol, `api/protocols/manager.py:99` | в хэндлерах диалога (foreground) | полный интерфейс (всё + чтение контекста) |
+| `DialogManager` | Protocol, `api/protocols/manager.py:99` | в хендлерах диалога (foreground) | полный интерфейс (всё + чтение контекста) |
 | `ManagerImpl` | `manager/manager.py:72` | реальная реализация `DialogManager`, инжектится в `middleware_data["dialog_manager"]` | полный интерфейс |
 | `SubManager` | `manager/sub_manager.py:26` | внутри `ListGroup` (передаётся вместо `DialogManager` в `on_click` строки) | полный `DialogManager`, но `dialog_data`/`current_context` подменены на data строки |
 | `BgManager` | `manager/bg_manager.py:73` (реализует `BaseDialogManager`) | через `manager.bg(...)` или `BgManagerFactory.bg(...)` | только базовый набор; асинхронная отправка событий |
@@ -154,7 +154,7 @@
 Берут `dialog().states()` (упорядоченный список), находят индекс текущего `state` и переходят на `+1`/`-1` через `switch_to`. На границах бросают `ValueError` (нельзя за пределы списка). Кнопки `Next`/`Back` — обёртки. Пример: `docs/transitions/switch.py`, `test_click.py:31` (`await manager.next()`).
 
 ### `update(data=None, show_mode=None)` — `manager.py:529`
-Если `data` непустой — `self.current_context().dialog_data.update(data)` (мерж в текущий dialog_data), затем `show(show_mode)`. Используется для перерисовки с обновлением данных. У `SubManager` (`sub_manager.py:142`) — то же, но `current_context()` указывает на data строки. Пример `data_in_handlers.py`.
+Если `data` непустой — `self.current_context().dialog_data.update(data)` (мердж в текущий dialog_data), затем `show(show_mode)`. Используется для перерисовки с обновлением данных. У `SubManager` (`sub_manager.py:142`) — то же, но `current_context()` указывает на data строки. Пример `data_in_handlers.py`.
 
 ### `reset_stack(remove_keyboard=True)` — `manager.py:261`
 Сбрасывает ТЕКУЩИЙ стек: в цикле `pop` + `remove_context` для каждого интента, `save_stack`, по флагу `_remove_kbd()`, `CONTEXT_KEY=None`. **Колбэки не вызываются**, контексты просто стираются из storage (док `manager.py:194`). Используется внутри `StartMode.RESET_STACK` (с `remove_keyboard=False`).
@@ -201,7 +201,7 @@
 
 `BgManager` (`manager/bg_manager.py:73`) реализует ТОЛЬКО `done/start/switch_to/update/bg/fg`. Все они **не выполняют действие сразу**, а формируют `DialogUpdateEvent` и рассылают через `Updater.notify` (планируется через `loop.call_soon`, `updater.py:18`) — то есть выполнение происходит асинхронно в отдельном таске обработки апдейта (`update_handler.handle_update`, `update_handler.py:16`).
 
-Зачем нужен: когда у вас НЕТ корректного `dialog_manager` (фоновые задачи, http/broker-хэндлеры, действия для другого чата/пользователя — `bg/index.rst:5`). Нельзя использовать обычный `dialog_manager` вне dialog-хэндлера.
+Зачем нужен: когда у вас НЕТ корректного `dialog_manager` (фоновые задачи, http/broker-хендлеры, действия для другого чата/пользователя — `bg/index.rst:5`). Нельзя использовать обычный `dialog_manager` вне dialog-хендлера.
 
 Сигнатуры bg-операций (`bg_manager.py`):
 - `async start(state, data=None, mode=StartMode.NORMAL, show_mode=None, access_settings=None)` → `_load()` + событие `DialogStartEvent`.
@@ -234,7 +234,7 @@ async with dialog_manager.bg(user_id=2, chat_id=-1).fg() as manager:
 Это единственный способ получить ПОЛНЫЙ `DialogManager` для другого чата/фоновой задачи. Исключение внутри `with` пробрасывается в `exited.set_exception` и поднимается.
 
 ### `BgManagerFactory` / `BgManagerFactoryImpl`
-`api/protocols/manager.py:83` / `bg_manager.py:288`. Метод `bg(bot, user_id, chat_id, stack_id=None, thread_id=None, business_connection_id=None, load=False)` — отличается тем, что требует явный `bot` и работает только с id (FakeChat/FakeUser), `stack_id` по умолчанию `DEFAULT_STACK_ID`. Получить фабрику: возврат `setup_dialogs(dp)`, либо в хэндлере `dialog_bg_factory: BgManagerFactory`, либо `manager.middleware_data["dialog_bg_factory"]` (`bg/index.rst`).
+`api/protocols/manager.py:83` / `bg_manager.py:288`. Метод `bg(bot, user_id, chat_id, stack_id=None, thread_id=None, business_connection_id=None, load=False)` — отличается тем, что требует явный `bot` и работает только с id (FakeChat/FakeUser), `stack_id` по умолчанию `DEFAULT_STACK_ID`. Получить фабрику: возврат `setup_dialogs(dp)`, либо в хендлере `dialog_bg_factory: BgManagerFactory`, либо `manager.middleware_data["dialog_bg_factory"]` (`bg/index.rst`).
 
 **Подводный камень bg:** свои middleware на bg-события по умолчанию НЕ срабатывают; зарегистрируйте их на `DIALOG_EVENT_NAME`: `dispatcher.observers[DIALOG_EVENT_NAME].middleware(...)` (`bg/index.rst:90`).
 
@@ -245,7 +245,7 @@ async with dialog_manager.bg(user_id=2, chat_id=-1).fg() as manager:
 ### `close_manager()` — `manager.py:621`
 `check_disabled()`; ставит `self.disabled = True`; удаляет `media_id_storage`, `message_manager`, `_event`, `_data`. Вызывается автоматически в `ManagerMiddleware.__call__` в `finally` (`manager_middleware.py:57`). После этого почти любой метод бросит `IncorrectBackgroundError` через `check_disabled()` (`manager.py:122`).
 
-**Подводный камень:** нельзя сохранять `dialog_manager` и обращаться к нему из фоновой задачи/после завершения хэндлера — он будет `disabled`. Сообщение об ошибке прямо рекомендует `manager.bg()` (`manager.py:124`). Для фоновых сценариев захватывайте только id и используйте `bg()`/`bg(...).fg()`.
+**Подводный камень:** нельзя сохранять `dialog_manager` и обращаться к нему из фоновой задачи/после завершения хендлера — он будет `disabled`. Сообщение об ошибке прямо рекомендует `manager.bg()` (`manager.py:124`). Для фоновых сценариев захватывайте только id и используйте `bg()`/`bg(...).fg()`.
 
 `check_disabled()` стоит в: `done, mark_closed, start, reset_stack, switch_to, current_context, has_context, current_stack, dialog, close_manager`. Заметьте: `show`, `update`, `next`, `back`, `find` напрямую `check_disabled()` не зовут, но падают косвенно (через `current_context`/`dialog`).
 
@@ -255,11 +255,11 @@ async with dialog_manager.bg(user_id=2, chat_id=-1).fg() as manager:
 
 - Чтение: `manager.dialog_data` или `manager.current_context().dialog_data` — это одна и та же живая ссылка (`manager.py:113-115`).
 - Изменение «по месту»: `manager.dialog_data["k"] = v` — РАБОТАЕТ и сохранится, т.к. это ссылка на dict внутри `Context`, который в конце обработки апдейта сериализуется в FSM-storage (`StorageProxy`).
-- Изменение через API: `manager.update({"k": v})` — мержит в `dialog_data` и перерисовывает (`manager.py:534`).
+- Изменение через API: `manager.update({"k": v})` — мерджит в `dialog_data` и перерисовывает (`manager.py:534`).
 - Внутри bg-`update`: данные применяются в `handle_update` поэлементно (`update_handler.py:38`).
 - В `SubManager` `dialog_data` фактически указывает на `widget_data[widget_id][item_id]` строки ListGroup, НЕ на общий dialog_data диалога (`sub_manager.py:51,58`). Чтобы достучаться до общего — берите родителя или `find_in_parent`.
 
-**Краевой случай:** обращение к `dialog_data` без открытого диалога → `NoContextError`. Всегда проверяйте `has_context()` в хэндлерах, которые могут срабатывать без активного диалога.
+**Краевой случай:** обращение к `dialog_data` без открытого диалога → `NoContextError`. Всегда проверяйте `has_context()` в хендлерах, которые могут срабатывать без активного диалога.
 
 ---
 
@@ -272,7 +272,7 @@ async with dialog_manager.bg(user_id=2, chat_id=-1).fg() as manager:
 - `dialog_data` (`:49`) и `update()` (`:142`) — работают через этот подменённый контекст (т.е. с data строки).
 - `find()` (`:88`) — ищет внутри виджета строки; `find_in_parent()` (`:94`) — в родителе.
 
-Создаётся в `widgets/kbd/list_group.py` (`:87,124,139,150,170`): при рендере строки, при обработке клика и в `managed()/find_for_item()`. `item_id` берётся из `item_id_getter`. Доступ из хэндлера: `manager.item_id` (это атрибут SubManager, не DialogManager-протокола) — так определяют, какая строка кликнута (`list_group/index.rst:8`). Вложенный ListGroup → родитель тоже SubManager (`list_group/index.rst:19`).
+Создаётся в `widgets/kbd/list_group.py` (`:87,124,139,150,170`): при рендере строки, при обработке клика и в `managed()/find_for_item()`. `item_id` берётся из `item_id_getter`. Доступ из хендлера: `manager.item_id` (это атрибут SubManager, не DialogManager-протокола) — так определяют, какая строка кликнута (`list_group/index.rst:8`). Вложенный ListGroup → родитель тоже SubManager (`list_group/index.rst:19`).
 
 ---
 
@@ -281,7 +281,7 @@ async with dialog_manager.bg(user_id=2, chat_id=-1).fg() as manager:
 - **Создание менеджера:** `ManagerMiddleware` (`manager_middleware.py:20`) на каждый поддерживаемый апдейт (`STORAGE_KEY in data`) вызывает `DialogManagerFactory` (`api/internal/manager.py:13`, дефолт `DefaultManagerFactory` `manager_factory.py:14`) → `ManagerImpl`, кладёт в `data["dialog_manager"]`, в `finally` `close_manager()`.
 - **Storage:** `manager.storage()` → `StorageProxy` (`context/storage.py`), методы `load_context/save_context/remove_context/save_stack` — используются в `start/done/mark_closed/reset_stack`. Ключи в `data`: `STACK_KEY`, `CONTEXT_KEY`, `STORAGE_KEY`.
 - **Dialog:** `manager.dialog()` (`manager.py:147`) → `DialogProtocol` через `registry.find_dialog(state)` (`setup.py:61`). Менеджер дёргает у диалога `process_start/process_result/process_close/render/states/find` (`api/protocols/dialog.py`). Менеджер ПЕРЕДАЁТСЯ в эти хуки первым/третьим аргументом.
-- **Widgets:** `find()` → `widget.managed(manager)` — у каждого виджета свой managed-адаптер (например `ManagedListGroup`). Стейтфул-виджеты хранят данные в `Context.widget_data`.
+- **Widgets:** `find()` → `widget.managed(manager)` — у каждого виджета свой managed-адаптер (например `ManagedListGroup`). Stateful-виджеты хранят данные в `Context.widget_data`.
 - **BgManager поток:** `bg()` → `BgManager` → `Updater.notify` → `Dispatcher.propagate_event` (тип `aiogd_update`) → `handle_update` → уже обычный `DialogManager`. `StartMode.NEW_STACK` и `bg()` тесно связаны: новый стек стартует ИМЕННО через bg-событие (`manager.py:272`).
 - **EventContext** (`events.py:27`) в `data["aiogd_event_context"]` — источник chat/user/bot/thread_id/business_connection_id для `bg()` и формирования OldMessage.
 
@@ -289,7 +289,7 @@ async with dialog_manager.bg(user_id=2, chat_id=-1).fg() as manager:
 
 ## 10. Подводные камни (сводка для прод-шаблона)
 
-1. **`dialog_manager` живёт один апдейт.** После хэндлера `close_manager()` делает его `disabled`. Любой доступ из фоновой задачи → `IncorrectBackgroundError`. Для фона: захватывайте `chat_id/user_id`, используйте `manager.bg(...)` или `bg(...).fg()`.
+1. **`dialog_manager` живёт один апдейт.** После хендлера `close_manager()` делает его `disabled`. Любой доступ из фоновой задачи → `IncorrectBackgroundError`. Для фона: захватывайте `chat_id/user_id`, используйте `manager.bg(...)` или `bg(...).fg()`.
 2. **`dialog_data`/`current_context` без активного диалога → `NoContextError`.** Защищайтесь `has_context()`.
 3. **`ShowMode` одноразовый** — действует на следующий show и «сбрасывается» (за счёт пересоздания менеджера). Не полагайтесь на «залипание» режима между апдейтами.
 4. **`switch_to` не перерисовывает сам** (как и просто `context.state=...`); рассчитывайте, что show идёт следующим шагом потока обработки. `next/back` тоже делегируют в `switch_to`. В ручных сценариях после `switch_to` вызывайте `show()` сами (см. `update_handler.py:29`).

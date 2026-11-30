@@ -22,7 +22,7 @@ i18n/notifications/payments/webapp) — **в `pylibinfra/tgbotkit`**, не зд�
   syntax / draft-стек / infra-touch, активный план) и переход в нужный режим. Запускай в начале
   сессии и после `/clear`.
 - **Потребителю шаблона** — `docs/getting-started.md`: форк → `/init-service` → проектирование
-  флоу и стека → `/de-template` (prune reference-фич) → `/scaffold` → свой бот.
+  флоу и стека → `/de-template` → `/scaffold` своих фич → prune reference-фич → свой бот.
 - **Planning-first.** Любое содержательное изменение идёт через план — файл в `.claude/plans/`
   (skill `/plan`): план переживает `/clear` и виден команде; фаза программы хаба — `parent: infra:<slug>`.
   Прямая правка — для truly-atomic и багфиксов (`/triage-failure`, RED-first).
@@ -41,7 +41,7 @@ i18n/notifications/payments/webapp) — **в `pylibinfra/tgbotkit`**, не зд�
 
 Флоу диалога проектируется **до** кода (`/dialog-deep-dive`: окна, переходы, getter-данные,
 состояния виджетов) — это source of truth, код пишется по нему. Если у проекта есть
-стратегия-репо `<org>/strategy` (форк `business-strategy-template`, sibling-checkout `../strategy`),
+репо стратегии `<org>/strategy` (форк `business-strategy-template`, sibling-checkout `../strategy`),
 дизайн диалогов приходит **оттуда**: слой `docs/projects/<project-slug>/telegram-bot-flow/<surface>/`,
 features-ориентированный — фича `features/<feature>/{dialog.md, window.md, use-case.md}` (диалог + окна
 + use-case'ы бота) плюс сквозные `command.md`/`notification.md` на корне поверхности. Те же понятия, что

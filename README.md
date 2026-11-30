@@ -45,8 +45,9 @@ project-infra-template-compose (<org>/infra)   ← хаб: программы с
 
 В Gitea помечен `template: true`. **Полный путь** от форка к своему боту —
 [`docs/getting-started.md`](docs/getting-started.md): форк → `/init-service` → проектирование флоу
-(`/dialog-deep-dive`; дизайн — из стратегии-репо, если он есть) → стека (`/stack-deep-dive`) →
-`/de-template` → scaffold фич → бот, который ничего не помнит про шаблон.
+(`/dialog-deep-dive`; дизайн — из репо стратегии, если оно есть) → стека (`/stack-deep-dive`) →
+`/de-template` → scaffold своих фич → удаление reference-фич → бот, который ничего не помнит
+про шаблон.
 
 Быстрый старт (чтобы собралось):
 
@@ -76,7 +77,7 @@ claude                 # → /init-service
 - **Платформа** — [`pylibinfra[tgbotkit]`](https://github.com/stit-core/pylibinfra):
   Bot/Dispatcher/RedisStorage, middleware, webhook/polling runner, error-handlers, структурные логи,
   health-пробы `/ready`, generic-механика i18n/notifications/payments/webapp.
-- **Дизайн флоу** — артефакты в соседнем стратегии-репо; маппинг в код —
+- **Дизайн флоу** — артефакты в соседнем репо стратегии; маппинг в код —
   [`docs/reference/dialog-mapping.md`](docs/reference/dialog-mapping.md).
 - **Тесты** — unit, flow (`BotClient` + фейк бэкенда `FakeApiClient`), integration
   (testcontainers redis/nats), startup-smoke (коллизии `StatesGroup`).
@@ -104,7 +105,7 @@ make release VERSION=vX.Y.Z   # образ в registry (skill /release)
   [dialog-mapping](docs/reference/dialog-mapping.md) ·
   [observability](docs/reference/observability.md) · [release](docs/reference/release.md) ·
   [ecosystem](docs/reference/ecosystem.md).
-- Design SoT — флоу из стратегии-репо · [`docs/stack/`](docs/stack/README.md).
+- Design SoT — флоу из репо стратегии · [`docs/stack/`](docs/stack/README.md).
 - [`aiogram-dialog-docs/`](aiogram-dialog-docs/) — исчерпывающий референс по `aiogram_dialog`.
 
 ## Release

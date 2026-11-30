@@ -1,6 +1,6 @@
 ---
 name: dialog-deep-dive
-description: Спроектировать флоу диалога бота как source of truth до кода — окна, переходы, getter-данные, состояния виджетов, StatesGroup — в карту docs/stack/dialogs.md раундами AskUserQuestion. Если рядом лежит стратегия-репо ../strategy (<org>/strategy) со слоем telegram-bot-flow/<surface>/, работает транслятором её stable-артефактов (фичи dialog/window/use-case + сквозные command/notification) в карту флоу и код-понятия, а интервью ведёт только по дырам. Используй для нового или переделываемого пользовательского сценария, по /dialog-deep-dive и когда init-service или plan дошли до нового флоу. Точечная правка уже спроектированного окна — прямой Edit или scaffold.
+description: Спроектировать флоу диалога бота как source of truth до кода — окна, переходы, getter-данные, состояния виджетов, StatesGroup — в карту docs/stack/dialogs.md раундами AskUserQuestion. Если рядом лежит репо стратегии ../strategy (<org>/strategy) со слоем telegram-bot-flow/<surface>/, работает транслятором её stable-артефактов (фичи dialog/window/use-case + сквозные command/notification) в карту флоу и код-понятия, а интервью ведёт только по дырам. Используй для нового или переделываемого пользовательского сценария, по /dialog-deep-dive и когда init-service или plan дошли до нового флоу. Точечная правка уже спроектированного окна — прямой Edit или scaffold.
 ---
 
 # Skill: dialog-deep-dive
@@ -29,7 +29,7 @@ Enum'ы как опции (тип виджета, тип перехода, launc
 
 ## Вход из стратегии (`<org>/strategy`)
 
-Если рядом sibling-checkout'ом лежит стратегия-репо (`../strategy`, форк
+Если рядом sibling-checkout'ом лежит репо стратегии (`../strategy`, форк
 `business-strategy-template` — design-time source of truth проекта) и в нём для bot-поверхности
 есть слой `docs/projects/<project-slug>/telegram-bot-flow/<surface>/` — **дизайн уже спроектирован
 аналитиком** (скиллы `telegram-bot-flow-deep-dive`/`-audit`). Тогда скилл — **транслятор**, не
@@ -53,7 +53,7 @@ use-case.md}` + сквозные `command.md`/`notification.md` на корне)
 `interface/<surface>/` той же стратегии. Полный маппинг полей в файлы фичи —
 `docs/reference/dialog-mapping.md`.
 
-**Контракт чтения.** Брать только `status: stable`-артефакты; стратегия-репо отсюда **read-only**.
+**Контракт чтения.** Брать только `status: stable`-артефакты; репо стратегии отсюда **read-only**.
 Дыры в дизайне закрываются в `../strategy` её скиллами (`/telegram-bot-flow-deep-dive` — аналитик
 или сессия корня в `strategy/`); до ответа они фиксируются в `state/` как `**blocker**`. Карта флоу
 всё равно пишется в `docs/stack/dialogs.md` (с пометкой источника — `<project-slug>`/`<surface>`

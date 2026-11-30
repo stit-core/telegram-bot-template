@@ -10,7 +10,7 @@ status: draft
 ## Subjects (consumed)
 <Какие доменные события бот слушает (subject → подписчик → действие: сообщение/диалог). Бот —
 консьюмер: он не публикует доменные события, он на них реагирует (notifications). Источник
-subject'ов — `notification.md` стратегии-репо (`trigger: event:<ctx>.<Event>`).>
+subject'ов — `notification.md` репо стратегии (`trigger: event:<ctx>.<Event>`).>
 
 ## JetStream & delivery
 <Включён ли JetStream (без него notifications выключены — `OptionalStreamBus` = None, runner их

@@ -84,7 +84,7 @@ class Context:
 | `start_data` | `Data` | Аргумент, переданный в `dm.start(state, data=...)`. Read-only вход диалога. Доступен как `manager.start_data`. |
 | `dialog_data` | `DataDict` | Изменяемое хранилище данных диалога. Доступ — `manager.dialog_data`. Живёт до закрытия диалога. |
 | `widget_data` | `DataDict` | Хранилище состояний stateful-виджетов (Counter, Checkbox, Select, ScrollingGroup и т.п.), ключ — `widget_id`. |
-| `access_settings` | `AccessSettings | None` | Ограничение доступа для этого конкретного интента (см. §6). |
+| `access_settings` | `AccessSettings \| None` | Ограничение доступа для этого конкретного интента (см. §6). |
 
 Важно про сравнение/хэш: `unsafe_hash=True`, и в хэш/`__eq__` входят **только** `_intent_id` и `_stack_id`
 (`compare=True`), остальные поля `compare=False`. То есть два `Context` считаются равными, если совпадают
@@ -124,7 +124,7 @@ class Stack:
 |---|---|
 | `_id` | id стека. Доступ — `stack.id`. По умолчанию случайный (`new_id()`). |
 | `intents` | Список intent_id «снизу вверх». **Последний** элемент — активный (верхний) диалог. |
-| `last_message_id` и `last_*` | Метаданные последнего отрисованного сообщения окна (для редактирования/удаления, кэша media, выбора ShowMode). Принадлежат стеку, а не контексту, т.к. одно сообщение на стек. |
+| `last_message_id` и `last_*` | Метаданные последнего отрисованного сообщения окна (для редактирования/удаления, кеша media, выбора ShowMode). Принадлежат стеку, а не контексту, т.к. одно сообщение на стек. |
 | `access_settings` | Дефолтные ограничения доступа для стека (используются, когда стек пуст и контекста нет). |
 
 ### Методы (`stack.py`)
@@ -345,9 +345,9 @@ async def is_allowed(self, stack, context, event, data) -> bool:
 
 Если `is_allowed` вернул `False`, middleware не кладёт `STORAGE_KEY/STACK_KEY/CONTEXT_KEY` в data, ставит
 `data["aiogd_stack_forbidden"] = True` (`FORBIDDEN_STACK_KEY`, `intent_middleware.py:51`) и снимает lock.
-Событие тогда не доходит до диалога и может быть обработано обычным aiogram-хэндлером; фильтровать —
+Событие тогда не доходит до диалога и может быть обработано обычным aiogram-хендлером; фильтровать —
 по ключу `aiogd_stack_forbidden` (дока `group_business.rst:48`). Для callback'ов middleware ещё и
-автоматически « answer» делает, если событие осталось `UNHANDLED` (`intent_middleware.py:422`).
+автоматически делает «answer», если событие осталось `UNHANDLED` (`intent_middleware.py:422`).
 
 ### Кастомный валидатор
 
@@ -370,7 +370,7 @@ inner: manager_middleware               # создаёт DialogManager
 inner: context_saver_middleware         # после handler сохраняет context+stack
 ```
 
-(`setup.py:139-166`). Outer-мидлвари оборачивают всё, inner — ближе к хэндлеру.
+(`setup.py:139-166`). Outer-middleware оборачивают всё, inner — ближе к хендлеру.
 
 ### `IntentMiddlewareFactory` — загрузчики
 
@@ -395,7 +395,7 @@ inner: context_saver_middleware         # после handler сохраняет 
 
 Выполняется **после** handler. Достаёт `STORAGE_KEY` из data; если есть — сохраняет контекст
 (`data.pop(CONTEXT_KEY)`) и стек (`data.pop(STACK_KEY)`). Так изменения `dialog_data`/`widget_data`/`state`,
-сделанные в хэндлере, попадают в storage. Если `STORAGE_KEY` нет (доступ запрещён / событие не для диалога) —
+сделанные в хендлере, попадают в storage. Если `STORAGE_KEY` нет (доступ запрещён / событие не для диалога) —
 ничего не сохраняется.
 
 ### `context_unlocker_middleware` (`intent_middleware.py:446`)
@@ -523,7 +523,7 @@ class IntentFilter(Filter):
         return context.state.group == self.aiogd_intent_state_group
 ```
 
-Фильтр, по которому хэндлеры диалога срабатывают только если текущий контекст принадлежит нужной
+Фильтр, по которому хендлеры диалога срабатывают только если текущий контекст принадлежит нужной
 `StatesGroup`. Используется внутри `Dialog`/`Window`-роутинга (`dialog.py`). При `None` (любая группа)
 пропускает всё. Если контекста нет (`CONTEXT_KEY` пуст) — `False`.
 
@@ -553,14 +553,14 @@ bg-менеджер в другой топик/бизнес-соединение
 
 `DIALOG_EVENT_NAME = "aiogd_update"` (`api/entities/update_event.py:20`). `BgManager` шлёт через aiogram
 кастомное событие `DialogUpdate(aiogd_update=DialogUpdateEvent)` (`bg_manager.py:173`). Его принимает
-обсервер, зарегистрированный в `setup.py:40` `_setup_event_observer`, и обрабатывает `handle_update`
+observer, зарегистрированный в `setup.py:40` `_setup_event_observer`, и обрабатывает `handle_update`
 (`manager/update_handler.py:16`), мапя `DialogAction` → методы менеджера (`START`→`start`, `DONE`→`done`,
 `SWITCH`→`switch_to`, `UPDATE`→update данных, `FG`→передача live-менеджера).
 
 `DialogStartEvent` несёт `access_settings` (`update_event.py:50`), поэтому ограничения доступа можно
 передавать и из background-старта.
 
-**Важно для middleware:** bg-события идут как `aiogd_update`, ваши обычные aiogram-мидлвари их не
+**Важно для middleware:** bg-события идут как `aiogd_update`, ваши обычные aiogram-middleware их не
 увидят — нужно регистрировать на `dispatcher.observers[DIALOG_EVENT_NAME]` (дока `bg/index.rst:90`).
 
 ---
@@ -577,7 +577,7 @@ bg-менеджер в другой топик/бизнес-соединение
   `tests/test_dialog_state_validation.py:20`).
 - **EventContext** (`api/entities/events.py:27`) — единая точка «адреса» события для построения
   `StorageProxy` и bg-переадресации.
-- **MediaIdStorage** — отдельный кэш file_id, не путать с context/stack storage.
+- **MediaIdStorage** — отдельный кеш file_id, не путать с context/stack storage.
 
 ---
 
@@ -601,7 +601,7 @@ bg-менеджер в другой топик/бизнес-соединение
    «потеряет» открытый диалог. Планируйте миграции / совместимость состояний при деплое.
 6. **Доступ в группах.** В групповом чате дефолтный стек персональный (`<user_id>`); для shared-диалогов
    используйте `GROUP_STACK_ID`/`NEW_STACK` и обязательно задавайте `AccessSettings(user_ids=[...])`.
-   Обрабатывайте `aiogd_stack_forbidden` в аiogram-хэндлерах для запрещённых взаимодействий.
+   Обрабатывайте `aiogd_stack_forbidden` в aiogram-хендлерах для запрещённых взаимодействий.
 7. **Reply-клавиатуры — только в дефолтном стеке** (`InvalidKeyboardType` иначе).
-8. **bg-события не видят обычные мидлвари** — регистрируйте их на `observers[DIALOG_EVENT_NAME]`, если
+8. **bg-события не видят обычные middleware** — регистрируйте их на `observers[DIALOG_EVENT_NAME]`, если
    нужно (БД-сессии, i18n и т.п. при background-обновлениях).

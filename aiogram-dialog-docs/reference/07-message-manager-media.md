@@ -85,8 +85,8 @@ tags: [message-manager, media, file_id, show_mode, new_message, old_message, edi
 | `media` | `MediaAttachment \| None` | медиавложение |
 | `link_preview_options` | `LinkPreviewOptions \| None` | управление превью ссылок |
 
-> Нет отдельного `disable_web_page_preview` — управление превью идёт через
-> `link_preview_options` (aiogram 3.x). В вопросе оно упомянуто как историческое имя.
+> Нет отдельного `disable_web_page_preview` (это историческое имя) — управление превью идёт
+> через `link_preview_options` (aiogram 3.x).
 
 `MarkupVariant = ForceReply | InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove`
 (`new_message.py:16`).

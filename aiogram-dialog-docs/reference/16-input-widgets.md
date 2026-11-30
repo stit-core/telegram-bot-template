@@ -48,13 +48,13 @@ from aiogram_dialog.widgets.input import (
 
 ## 1. Общая картина: как input встроен в окно
 
-Виджеты-ввода НЕ рисуются на экране (нет inline-разметки). Они срабатывают, когда пользователь
+Виджеты ввода НЕ рисуются на экране (нет inline-разметки). Они срабатывают, когда пользователь
 шлёт **обычное сообщение в чат** (или reply — см. подводные камни про стек). Поток обработки:
 
 1. Апдейт `message` проходит через `IntentMiddlewareFactory.process_message`
    (`context/intent_middleware.py:298`): подгружается контекст (стек/intent), кладётся в
    `middleware_data`.
-2. Хэндлер диалога `Dialog._message_handler` (`dialog.py:127`) берёт текущее окно и вызывает
+2. Хендлер диалога `Dialog._message_handler` (`dialog.py:127`) берёт текущее окно и вызывает
    `window.process_message(...)`.
 3. `Window.process_message` (`window.py:121`) делегирует **единственному** input-слоту окна
    `self.on_message` (если он есть).
@@ -63,7 +63,7 @@ from aiogram_dialog.widgets.input import (
    (`manager.show()`).
 
 Ключевой нюанс: **в окне ровно один input-слот** (`self.on_message`), а не список. Если в
-`Window(...)` передать несколько input-виджетов/коллбэков, они автоматически собираются в один
+`Window(...)` передать несколько input-виджетов/колбэков, они автоматически собираются в один
 `CombinedInput` (см. §5 и `widgets/utils.py:97-135`).
 
 ### Иерархия классов
@@ -105,7 +105,7 @@ class BaseInput(Actionable, InputWidget):
 `src/aiogram_dialog/widgets/input/base.py:35-68`
 
 Перехватывает сообщение и зовёт пользовательскую функцию. Сам **ничего не сохраняет** в контекст
-— вся логика в коллбэке.
+— вся логика в колбэке.
 
 ### Сигнатура
 
@@ -118,7 +118,7 @@ MessageInput(
 )
 ```
 
-Тип коллбэка (`base.py:20-23`):
+Тип колбэка (`base.py:20-23`):
 
 ```python
 MessageHandlerFunc = Callable[[Message, "MessageInput", DialogManager], Awaitable]
@@ -136,7 +136,7 @@ async def handler(
 
 | Параметр | Назначение | По умолчанию |
 |---|---|---|
-| `func` | коллбэк-обработчик; оборачивается `ensure_event_processor` (`base.py:44`). Может быть `None` (виджет просто «съедает» сообщение нужного типа). | — |
+| `func` | колбэк-обработчик; оборачивается `ensure_event_processor` (`base.py:44`). Может быть `None` (виджет просто «съедает» сообщение нужного типа). | — |
 | `content_types` | какие типы сообщений ловить. Строка или последовательность строк/`ContentType`. | `ContentType.ANY` (всё) |
 | `filter` | дополнительный aiogram-фильтр (`F[...]`, magic-filter, callable). | `None` |
 | `id` | id виджета (не обязателен для MessageInput). | `None` |
@@ -240,13 +240,13 @@ TextInput(
 |---|---|---|
 | `id` | id виджета — под ним хранится текст в `widget_data`; нужен для `manager.find(id)`. | **обязателен** |
 | `type_factory` | парсер/валидатор `str -> T`. Бросок `ValueError` → `on_error`. | `str` |
-| `on_success` | коллбэк успеха, получает `value: T`. | `None` |
-| `on_error` | коллбэк ошибки, получает `error: ValueError`. | `None` |
+| `on_success` | колбэк успеха, получает `value: T`. | `None` |
+| `on_error` | колбэк ошибки, получает `error: ValueError`. | `None` |
 | `filter` | aiogram-фильтр поверх (после проверки `content_type == TEXT`). | `None` |
 
 `type_factory` (`text.py:24`): `TypeFactory = Callable[[str], T]`.
 
-### Протоколы коллбэков (`text.py:27-50`)
+### Протоколы колбэков (`text.py:27-50`)
 
 ```python
 class OnSuccess(Protocol[T]):
@@ -381,7 +381,7 @@ TextInput(id="title", on_success=next_or_end)        # str, on_success — ка�
 
 ---
 
-## 4. Коллбэки: ensure_event_processor / WidgetEventProcessor
+## 4. Колбэки: ensure_event_processor / WidgetEventProcessor
 
 `src/aiogram_dialog/widgets/widget_event.py`
 
@@ -397,7 +397,7 @@ TextInput(id="title", on_success=next_or_end)        # str, on_success — ка�
 выполняет переход на следующее окно. Дополнительные позиционные аргументы (`value`/`error`)
 передаются в `*args` — kbd-обработчики их игнорируют, а ваши функции принимают.
 
-`None`-коллбэк безопасен: `SimpleEventProcessor.process_event` проверяет `if self.callback`
+`None`-колбэк безопасен: `SimpleEventProcessor.process_event` проверяет `if self.callback`
 (`widget_event.py:34`) и ничего не делает.
 
 ---
@@ -486,7 +486,7 @@ MessageInput(other_type_handler),                              # 2) ловит �
 | `type_factory` ValueError (TextInput) | `text.py:83-88` | валидация значения → `on_error` |
 
 Фильтры вызываются как `FilterObject(...).call(manager.event, **manager.middleware_data)` —
-доступны те же DI-данные, что и обычным aiogram-хэндлерам (бот, fsm-данные, кастомные
+доступны те же DI-данные, что и обычным aiogram-хендлерам (бот, fsm-данные, кастомные
 middleware-инъекции).
 
 ---
@@ -502,12 +502,12 @@ middleware-инъекции).
 | 5 | **Нет `set_value()`/`clear()` у Managed** | `ManagedTextInput` даёт только `get_value()`. Очистка: `manager.current_context().widget_data.pop("id", None)`. Ручная установка: `find("id").set_widget_data(manager, "<строка>")` (строка, не `T`). |
 | 6 | **Catch-all порядок** | В `CombinedInput`/окне первый принявший (`True`) выигрывает (`combined.py:37-39`). `MessageInput(content_types=ANY)` ставьте последним, иначе он перехватит всё. |
 | 7 | **TextInput без id падает** | `id` обязателен (нет дефолта, `text.py:55`). MessageInput — id опционален. id валидируется `^[a-zA-Z0-9_.]+$` (`action.py:8, 13-14`), иначе `InvalidWidgetIdError`. |
-| 8 | **Медиа/документы/альбомы** | Для фото — `message.photo[-1]` (макс. размер). Документ — `message.document`. Альбом приходит несколькими апдейтами → коллбэк сработает по разу на каждое медиа (если нет album-middleware). `content_types=[ContentType.PHOTO]` и т.п. для конкретных типов. |
+| 8 | **Медиа/документы/альбомы** | Для фото — `message.photo[-1]` (макс. размер). Документ — `message.document`. Альбом приходит несколькими апдейтами → колбэк сработает по разу на каждое медиа (если нет album-middleware). `content_types=[ContentType.PHOTO]` и т.п. для конкретных типов. |
 | 9 | **`ContentType.ANY` в списке** | Если в `content_types`-списке есть `ANY`, фильтр по типу не ставится вообще (`base.py:50`) — ловит всё, прочие элементы списка игнорируются. |
 | 10 | **`func=None` у MessageInput** | Допустимо: виджет «проглотит» сообщение нужного типа и вернёт `True`, ничего не сделав (`SimpleEventProcessor` с `None`, `widget_event.py:34`). Полезно как «заглушка-поглотитель». |
-| 11 | **Окно перерисуется после ввода** | `process_message` обоих принявших виджетов возвращает `True` → `_need_refresh` → `manager.show()` (`dialog.py:138`, `_need_refresh:171-173`). В приватных чатах окно показывается даже при `False` (`dialog.py:174-177`). Если переход уже сделан в коллбэке (контекст сменился) — повторного show не будет (`dialog.py:168-170`). |
-| 12 | **`is_preview()` / превью** | В режиме превью (`tools/preview.py`) реальных сообщений нет; коллбэки должны учитывать `manager.is_preview()` и делать переход самостоятельно (см. `simple.py:55-58`). |
-| 13 | **`CancelEventProcessing`** | Если коллбэк бросает `CancelEventProcessing` (`api/protocols/dialog.py:14`), `Dialog._message_handler` ставит `processed=False` (`dialog.py:136-137`) — окно не перерисуется по этой причине. Способ «тихо» отменить обработку. |
+| 11 | **Окно перерисуется после ввода** | `process_message` обоих принявших виджетов возвращает `True` → `_need_refresh` → `manager.show()` (`dialog.py:138`, `_need_refresh:171-173`). В приватных чатах окно показывается даже при `False` (`dialog.py:174-177`). Если переход уже сделан в колбэке (контекст сменился) — повторного show не будет (`dialog.py:168-170`). |
+| 12 | **`is_preview()` / превью** | В режиме превью (`tools/preview.py`) реальных сообщений нет; колбэки должны учитывать `manager.is_preview()` и делать переход самостоятельно (см. `simple.py:55-58`). |
+| 13 | **`CancelEventProcessing`** | Если колбэк бросает `CancelEventProcessing` (`api/protocols/dialog.py:14`), `Dialog._message_handler` ставит `processed=False` (`dialog.py:136-137`) — окно не перерисуется по этой причине. Способ «тихо» отменить обработку. |
 | 14 | **TextInput не реагирует на не-текст** | Картинка/документ → `TextInput.process_message` вернёт `False` (`text.py:77-78`). Чтобы дать фидбек «нужен текст», добавьте вторым `MessageInput(fallback)` (ANY). |
 
 ---
@@ -519,7 +519,7 @@ middleware-инъекции).
 - **Dialog** (`dialog.py:127-178`): маршрутизирует `message` в окно, решает перерисовку.
 - **IntentMiddleware** (`intent_middleware.py:298-341`): подгрузка контекста для сообщений;
   reply-механизм для неосновных стеков.
-- **kbd-переходы как коллбэки**: `Next()`, `SwitchTo()`, `Start()`, `End()` — это
+- **kbd-переходы как колбэки**: `Next()`, `SwitchTo()`, `Start()`, `End()` — это
   `WidgetEventProcessor`, их можно передавать в `on_success`/`func` напрямую.
 - **DialogManager.find** (`manager/manager.py:538-542`) + **ManagedWidget**
   (`common/managed.py`): доступ к `ManagedTextInput.get_value()`.

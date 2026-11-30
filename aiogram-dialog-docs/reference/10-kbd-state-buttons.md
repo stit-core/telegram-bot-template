@@ -90,9 +90,9 @@ class EventProcessorButton(Button, WidgetEventProcessor):
 |---|---|---|
 | `text` | `TextWidget` (напр. `Const`, `Format`) | Текст кнопки. Рендерится через `text.render_text(data, manager)`. |
 | `id` | `str` | `widget_id`; служит и `callback_data` (см. §4). Валидируется `^[a-zA-Z0-9_.]+$` (`action.py:8`). |
-| `on_click` | `OnClick | None` | Пользовательский колбэк `(CallbackQuery, Button, DialogManager) -> Awaitable`. |
+| `on_click` | `OnClick \| None` | Пользовательский колбэк `(CallbackQuery, Button, DialogManager) -> Awaitable`. |
 | `when` | `WhenCondition` | Условие показа кнопки (`bool`/ключ в data/предикат). |
-| `show_mode` | `ShowMode | None` | Переопределяет режим показа для перерисовки после перехода. |
+| `show_mode` | `ShowMode \| None` | Переопределяет режим показа для перерисовки после перехода. |
 | `style` | `StyleWidget` | По умолчанию `EMPTY_STYLE`. |
 
 > NB: у `OnClick` второй параметр аннотирован как `Button`, НО фактически в `_on_click`
@@ -276,7 +276,7 @@ Cancel(
 
 ## 5. `EventProcessing` / `CancelEventProcessing`
 
-В задании упомянут «EventProcessing» — в `state.py` отдельного такого класса НЕТ.
+Отдельного класса «EventProcessing» в `state.py` НЕТ.
 Релевантные сущности:
 
 - `WidgetEventProcessor` (`widget_event.py:9`) — протокол обработчика событий; именно его

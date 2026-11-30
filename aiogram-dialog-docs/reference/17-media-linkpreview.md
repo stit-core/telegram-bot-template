@@ -155,7 +155,7 @@ class MediaAttachment:
 `MessageManager.INPUT_MEDIA_TYPES` (`message_manager.py:48`) — **редактирование** через `edit_message_media` (только 5 типов):
 `ANIMATION, DOCUMENT, AUDIO, PHOTO, VIDEO`.
 
-> Краевой случай: типы `VIDEO_NOTE`, `STICKER`, `DICE`, `VOICE` можно ОТПРАВИТЬ, но при попытке отредактировать медиа-сообщение этого типа `edit_media` обращается к `INPUT_MEDIA_TYPES[type]` → `KeyError`. На практике аiogram-dialog обходит это: для `VOICE` он принудительно отправляет новое сообщение, а не редактирует (`_can_edit` → `had_voice`/`need_voice`). Для `VIDEO_NOTE`/`STICKER`/`DICE` спец-обработки нет — при попытке отредактировать такое сообщение возможен `KeyError`. Для них используйте `ShowMode.DELETE_AND_SEND` или окна без перерисовки.
+> Краевой случай: типы `VIDEO_NOTE`, `STICKER`, `DICE`, `VOICE` можно ОТПРАВИТЬ, но при попытке отредактировать медиа-сообщение этого типа `edit_media` обращается к `INPUT_MEDIA_TYPES[type]` → `KeyError`. На практике aiogram-dialog обходит это: для `VOICE` он принудительно отправляет новое сообщение, а не редактирует (`_can_edit` → `had_voice`/`need_voice`). Для `VIDEO_NOTE`/`STICKER`/`DICE` спец-обработки нет — при попытке отредактировать такое сообщение возможен `KeyError`. Для них используйте `ShowMode.DELETE_AND_SEND` или окна без перерисовки.
 
 ---
 

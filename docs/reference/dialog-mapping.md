@@ -5,12 +5,12 @@
 Аналог `domain-mapping.md` у go-эталона; потребляет `scaffold` (вариант `dialog`/`window`).
 
 Флоу проектируется как source-of-truth **до** кода (`/dialog-deep-dive`): окна, переходы, данные,
-состояние, реакции. Источник дизайна — либо интервью (`AskUserQuestion`), либо **стратегия-репо**
+состояние, реакции. Источник дизайна — либо интервью (`AskUserQuestion`), либо **репо стратегии**
 (см. ниже). Эталон раскладки — `features/profile/` (просмотр + редактирование профиля).
 
 ## Вход из стратегии (`<org>/strategy`)
 
-Если рядом sibling-checkout'ом лежит стратегия-репо (форк `business-strategy-template`) со слоем
+Если рядом sibling-checkout'ом лежит репо стратегии (форк `business-strategy-template`) со слоем
 `docs/projects/<project-slug>/telegram-bot-flow/<surface>/` — дизайн уже спроектирован аналитиком
 (5 kind, брать `status: stable`). Слой **features-ориентирован**: диалог, его окна и его use-case'ы
 бота собраны в фичу `features/<feature>/{dialog.md, window.md, use-case.md}` (одна фича = один диалог);

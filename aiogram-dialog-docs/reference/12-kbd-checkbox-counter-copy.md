@@ -65,7 +65,7 @@ def set_widget_data(self, manager, value):
   диалога делят одно хранилище** → два виджета с одинаковым `id` в разных окнах одного
   диалога делят состояние (docs/widgets/keyboard/checkbox/index.rst:23).
 
-### Доступ к виджету из getter / хэндлера
+### Доступ к виджету из getter / хендлера
 
 `manager.find(id)` (`manager/manager.py:538`) возвращает не сам виджет, а его
 **managed-обёртку** через `widget.managed(self)`:
@@ -498,7 +498,7 @@ copy_btn = CopyText(
    присутствует в дереве и находится `find` (скрытие влияет только на рендер/обработку
    клика, не на наличие в дереве) — но кликнуть по нему пользователь не сможет.
 
-9. **Checkbox toggle относителен отрисованной кнопки.** Инверсия берёт состояние из
+9. **Checkbox toggle — относительно отрисованной кнопки.** Инверсия берёт состояние из
    callback_data конкретной нажатой кнопки (`"0"`/`"1"`), а не из текущего `widget_data`.
    Это устойчиво к кликам по устаревшим сообщениям.
 
@@ -530,7 +530,7 @@ copy_btn = CopyText(
 - **`ManagedWidget[W]`** (`widgets/common/managed.py`): база managed-обёрток; `__getattr__`
   проксирует доступ к атрибутам самого виджета.
 - **`DialogManager.find`** (`manager/manager.py:538`) + **`Window.find`**
-  (`window.py:182`): путь получения managed-обёртки в getter/хэндлерах.
+  (`window.py:182`): путь получения managed-обёртки в getter/хендлерах.
 - **`current_context().widget_data`**: общее хранилище состояния всех stateful-виджетов
   (Select, Radio, Multiselect, ScrollingGroup и др. — тот же механизм).
 - **`Progress`** (text-виджет): типичная пара к Counter для визуализации (mega-пример).

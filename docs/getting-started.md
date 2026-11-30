@@ -31,7 +31,7 @@ scaffold фич → прун reference. Дальше шаги 2–6 — под �
 переходы, getter-данные, состояния виджетов, `StatesGroup`. Это source-of-truth presentation **до**
 кода (карта `docs/stack/dialogs.md`).
 
-- **Если есть стратегия-репо** (`<org>/strategy`, форк `business-strategy-template`, склонирован
+- **Если есть репо стратегии** (`<org>/strategy`, форк `business-strategy-template`, склонирован
   рядом — `../strategy`) и в нём для bot-поверхности заполнен слой `telegram-bot-flow/<surface>/` —
   дизайн **уже спроектирован** аналитиком (брать `stable`). `/dialog-deep-dive` тогда транслирует
   его в карту флоу (read-only, в стратегию не пишем), не интервьюирует с нуля. Контракт —
@@ -65,7 +65,7 @@ scaffold фич → прун reference. Дальше шаги 2–6 — под �
 ## 6. Удали/переделай reference-фичи
 
 Когда свои фичи сгенерированы — убери учебные `profile`/`booking`/`payments`/`lang`/`notifications`
-и **переделай** `start` под своё меню (чеклист — `de-template references/prune.md`):
+и **переделай** `start` под своё меню (чек-лист — `de-template references/prune.md`):
 - `start` обычно не удаляется целиком, а переписывается под корневой `LaunchMode.ROOT` + своё меню:
   бот без ROOT-диалога не имеет точки входа.
 - `payments`/`notifications`/`lang` — прунятся, если бот без платежей/push/i18n; иначе адаптируются.

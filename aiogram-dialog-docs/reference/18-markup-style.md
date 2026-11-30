@@ -339,7 +339,7 @@ class ForceReplyFactory(MarkupFactory):
 
 - Возврат — `ForceReply`: Telegram **открывает поле ответа** на сообщении бота.
 - `keyboard` **полностью игнорируется** — клавиатура из виджетов не отрисовывается.
-  Любые `Button`/`Select` в окне с этой фабрикой просто не появятся в UI (хотя
+  Любые `Button`/`Select` в окне с этой фабрикой просто не появятся в UI (и
   их `on_click` недостижим). Для обработки ответа нужен `MessageInput`.
 - `intent_id` не дописывается. Привязка к контексту при ответе пользователя идёт
   через `reply_to_message` (см. `intent_middleware._intent_id_from_reply`, §6.3),
@@ -564,8 +564,8 @@ class ReplyCallbackQuery(CallbackQuery):
 
 ### 6.4. Привязка контекста для reply без кодированного callback
 
-Если в сообщении нет кодированного хвоста, но это reply на сообщение бота с inline-
-клавиатурой — `_intent_id_from_reply` (`intent_middleware.py:281-296`) достаёт
+Если в сообщении нет кодированного хвоста, но это reply на сообщение бота с
+inline-клавиатурой — `_intent_id_from_reply` (`intent_middleware.py:281-296`) достаёт
 `intent_id` из `callback_data` первой кнопки этого сообщения. Это поддерживает
 ForceReply-сценарий и ручные reply.
 
@@ -629,8 +629,8 @@ def _ensure_stack_compatible(self, stack, new_message) -> None:
 вызовет `ValueError`.
 
 `Request*`-виджеты (`widgets/kbd/request.py`) изначально генерируют
-`KeyboardButton`, поэтому имеют смысл **только** с `ReplyKeyboardFactory`. В inline-
-окне они дадут невалидную inline-клавиатуру.
+`KeyboardButton`, поэтому имеют смысл **только** с `ReplyKeyboardFactory`. В
+inline-окне они дадут невалидную inline-клавиатуру.
 
 ---
 
@@ -733,4 +733,4 @@ class MyInlineFactory(MarkupFactory):
 | `api/exceptions.py` | `InvalidKeyboardType` |
 | `docs/widgets/style/index.rst` | дока по `Style` |
 | `example/mega/bot_dialogs/reply_buttons.py` | рабочий пример reply-клавиатуры |
-| `tests/widgets/style/test_base.py` | тесты `Style` + `|` |
+| `tests/widgets/style/test_base.py` | тесты `Style` + `\|` |

@@ -143,7 +143,7 @@ from aiogram_dialog.api.entities import MediaAttachment, MediaId
 
 Все три — `KeyboardButton` (**reply**-клавиатура), работают ТОЛЬКО с `markup_factory=ReplyKeyboardFactory(...)`. НЕТ `on_click`/callback/`id`; результат ловится `MessageInput` по `content_type`. `text` — `TextWidget`.
 
-> **`RequestUser` / `RequestUsers` / `RequestChat` в библиотеке НЕТ** — делать вручную подклассом `Keyboard`, возвращающим `KeyboardButton(request_users=KeyboardButtonRequestUsers(...))` и т.п. (см. глава 14, §11).
+> **`RequestUser` / `RequestUsers` / `RequestChat` в библиотеке НЕТ** — делать вручную подклассом `Keyboard`, возвращающим `KeyboardButton(request_users=KeyboardButtonRequestUsers(...))` и т.п. (см. главу 14, §11).
 
 | Виджет | Сигнатура (ключевые параметры) | Назначение | Что присылает Telegram | Подводный камень | Глава |
 |---|---|---|---|---|---|

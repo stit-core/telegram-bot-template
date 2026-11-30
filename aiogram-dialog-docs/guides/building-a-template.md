@@ -286,8 +286,8 @@ async def on_unknown_state(event: ErrorEvent, bg_factory: BgManagerFactory, bot)
 ```
 
 > `bg_factory` доступен в любом хендлере как `dialog_bg_factory` в middleware-data, либо берите
-> возвращённое из `setup_dialogs` значение (мы положили его в `dp["bg_factory"]`). Для error-
-> хендлера менеджера в контексте уже нет, поэтому действуем через фоновый `BgManager`.
+> возвращённое из `setup_dialogs` значение (мы положили его в `dp["bg_factory"]`). Для
+> error-хендлера менеджера в контексте уже нет, поэтому действуем через фоновый `BgManager`.
 
 **План миграций состояний.** Удаление/переименование `StatesGroup`/`State` ломает все открытые
 контексты. Стратегии: (а) не удаляйте состояния сразу, помечайте deprecated; (б) при крупных

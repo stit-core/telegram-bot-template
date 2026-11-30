@@ -372,8 +372,8 @@ manager.load_data()  <  global getter (setup_dialogs)  <  Dialog.getter  <  Wind
 ```
 
 Лимит стека — 100 (`_STACK_LIMIT`), переполнение → `DialogStackOverflow`. Поэтому для «корневых»
-меню используют `RESET_STACK`/`ROOT`, иначе повторные `start` копят контексты и текут память
-storage. См. [reference/04 §11](../reference/04-context-intent-storage-stack.md),
+меню используют `RESET_STACK`/`ROOT`, иначе повторные `start` копят контексты и память
+storage утекает. См. [reference/04 §11](../reference/04-context-intent-storage-stack.md),
 [reference/05 §12](../reference/05-transitions-states.md).
 
 ---

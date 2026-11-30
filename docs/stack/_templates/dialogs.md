@@ -8,7 +8,7 @@ status: draft
 # Dialogs — карта флоу + error-handlers
 
 ⚠️ **Критичный артефакт.** Карта флоу — source-of-truth presentation; вход для `/scaffold` и
-`/preview-flow`. Заполняется `/dialog-deep-dive`. Источник дизайна — интервью или **стратегия-репо**
+`/preview-flow`. Заполняется `/dialog-deep-dive`. Источник дизайна — интервью или **репо стратегии**
 (слой `telegram-bot-flow/<surface>/`, read-only); маппинг полей в код — `docs/reference/dialog-mapping.md`.
 
 ## StatesGroup-инвентарь
