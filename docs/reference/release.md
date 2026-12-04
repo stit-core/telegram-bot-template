@@ -39,13 +39,13 @@ Pre-flight (до команды): зелёный `make check` + startup-smoke (`
 
 ## Handoff (выполняется в хабе, не здесь)
 
-`make release` печатает блок с заголовком канона хаба `=== INFRA HANDOFF · <org>/bot vX.Y.Z ===`:
-`BOT_TAG → <v>`; накопленные разделы `## Handoff` активных планов `.claude/plans/` (rule
-`infra-impact`); действие инфра-стороны: rollout —
-`make bump SVC=bot TAG=<v>` в `<org>/infra` (правит `BOT_TAG` в `.env` на VPS + force-recreate;
-`make ship` там — про доставку самого infra-репо). Строки INFRA-HANDOFF из `.claude/plans/backlog.md`
-скрипт не агрегирует — их передают вместе с блоком. `make ship`/`make bump`/`ssh` отсюда
-**не выполняются** — блок уходит в хаб (сессии корня в папке `infra/` или инфра-админу).
+`make release` печатает блок с заголовком канона хаба `=== INFRA HANDOFF · <org>/bot vX.Y.Z ===`
+(`bot` — сервис бота в хабе) — что передать в хаб `<org>/infra`: `BOT_TAG → <v>`, накопленные разделы
+`## Handoff` активных планов `.claude/plans/` (rule `infra-impact`) и команду выкатки
+`make bump SVC=bot TAG=<v>` (правит `BOT_TAG` в `.env` на VPS + force-recreate; `make ship` там — про доставку
+самого infra-репо). Строки INFRA-HANDOFF из `.claude/plans/backlog.md` скрипт не агрегирует — их передают
+вместе с блоком. `make ship`/`make bump`/`ssh` отсюда **не выполняются** — блок уходит в хаб (сессии корня в
+папке `infra/` или инфра-админу).
 
 ## Verify (в infra-репо)
 
